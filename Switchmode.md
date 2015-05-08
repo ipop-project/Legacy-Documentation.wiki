@@ -28,7 +28,7 @@ sudo lxc-clone c0 c2
 
 We are using below pictures as an example. 
 
-![](http://www.acis.ufl.edu/~xetron/ipop-project/switchmode.png)
+![](http://www.acis.ufl.edu/~xetron/ipop-project/switchmode0.png)
 
 Changing lxcbr ip address. Modifies field "LXC_ADDR" of below two files.
 
