@@ -44,7 +44,7 @@ sudo lxc-clone c0 c2
 
 The following diagram illustrates an example where you'd repeat this process in two VMs: 
 
-![](http://www.acis.ufl.edu/~xetron/ipop-project/switchmode.png)
+![](http://www.acis.ufl.edu/~xetron/ipop-project/switchmode0.png)
 
 Changing lxcbr ip address. Modifies field "LXC_ADDR" of below two files.
 
