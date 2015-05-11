@@ -1,4 +1,13 @@
-# Configuration files  
+# Configuration files    
+Default installation of racoon puts the configuration file under '/etc/' folder. To make it work on OpenWRT we would have to install the below packages.
+
+```bash
+opkg update
+opkg install ipsec-tools
+opkg install kmod-ipsec4
+```  
+A reboot will be required to insert the kernel modules.
+
 ## racoon.conf  
 ```bash
 path pre_shared_key "/etc/racoon/psk.txt";
