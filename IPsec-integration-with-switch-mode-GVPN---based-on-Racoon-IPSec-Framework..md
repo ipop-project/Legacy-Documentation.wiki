@@ -70,20 +70,13 @@ openssl x509 -req -in device.csr -CA rootCA.pem -CAkey rootCA.key -CAcreateseria
 ```  
 Now place the rootCA.pem, peer certificate and key in "/etc/racoon/certs", create the path if it does not exists.It must look like below.
 ```bash
-saumitra@ipop1-ThinkPad-T520:certs$ pwd
-/etc/racoon/certs
-saumitra@ipop1-ThinkPad-T520:certs$ ls -ltr
-total 28
--rw-r--r-- 1 root root 1675 Apr 27 13:37 rootCA.key
--rw-r--r-- 1 root root 1326 Apr 27 13:37 rootCA.pem
--rw-r--r-- 1 root root 1054 Apr 27 13:39 device.cert
--rw-r--r-- 1 root root 1679 May  4 17:18 key.pem
--rw-r--r-- 1 root root 1078 May  4 17:55 device.csr
--rw-r--r-- 1 root root   17 May  4 17:55 rootCA.srl
--rw-r--r-- 1 root root 1216 May  4 17:55 cert.pem
-saumitra@ipop1-ThinkPad-T520:certs$
+root@OpenWrt:/etc/racoon# cd /etc/racoon/certs/
+root@OpenWrt:/etc/racoon/certs# ls
+cert.pem    key.pem     rootCA.pem
+root@OpenWrt:/etc/racoon/certs# 
+
 ```  
-In my case I have the rootCA.key in the same directory as I used a local rootCA.  
+
 
 To do manual security-association management below script could be used. The controller will otherwise automatically take care of it. 
 ```bash
