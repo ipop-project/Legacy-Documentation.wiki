@@ -35,6 +35,7 @@ remote anonymous {
         my_identifier asn1dn ;
         verify_identifier off;
         exchange_mode main;
+        nat_traversal on;
 }
 sainfo anonymous {
      authentication_algorithm hmac_sha1;
