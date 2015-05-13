@@ -93,7 +93,7 @@ Once racoon daemon is running, you can use execute the script to add security as
 -rwx--x--x    1 root     root           219 May 13 14:38 setkey.sh
 ``` 
 
-# Current Controller add-on for supporting IPsec.
+# Deploying modified controller for supporting IPsec.
 ## Assumptions
 IPsec racoon daemon is already running, ensure that no un-wanted security associations are active. This can be done on command line by using  
 
