@@ -117,7 +117,7 @@ To check current security associations.
 ```bash
  setkey -DP
 ```    
-Once Racoon is running, you can start IPOP in the regular manner and it will start initiating connections with remote peer and deploying policies for securing the traffic. The below IPsec logs depict successful set up of IPsec
+Once Racoon is running, you can start IPOP in the regular manner for switchmode and it will start initiating connections with remote peer and deploying policies for securing the traffic. The below IPsec logs depict successful set up of IPsec
 ```bash
 2015-05-13 14:36:03: INFO: NAT not detected 
 2015-05-13 14:36:03: INFO: ISAKMP-SA established 10.244.19.214[500]-10.244.19.196[500] spi:88459f361730319d:b53f694af8d584ff
