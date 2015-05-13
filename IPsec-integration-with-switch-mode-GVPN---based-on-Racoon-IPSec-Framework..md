@@ -130,7 +130,8 @@ Once Racoon is running, you can start IPOP in the regular manner for switchmode 
 2015-05-13 14:47:37: INFO: IPsec-SA established: ESP/Transport 10.244.19.214[500]->10.244.19.196[500] spi=56292994(0x35af682)
 2015-05-13 14:47:37: INFO: IPsec-SA established: ESP/Transport 10.244.19.214[500]->10.244.19.196[500] spi=5110974(0x4dfcbe)
 
-```    
+```  
+Note both the   "ISAKMP-SA established 10.244.19.214[500]-10.244.19.196[500]" which denotes successful phase1 and "INFO: IPsec-SA established: ESP/Transport 10.244.19.214[500]->10.244.19.196[500] spi=56292994(0x35af682)" phase2 stages.
 TCPdump output when sending ping messages between client nodes as captured on the router.
 ```bash
 root@OpenWrt:/etc/racoon# tcpdump -ni any -v esp
@@ -148,6 +149,24 @@ tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 6553
 14:48:20.507442 IP (tos 0x0, ttl 64, id 50567, offset 0, flags [DF], proto ESP (50), length 128)
     10.244.19.214 > 10.244.19.196: ESP(spi=0x004dfcbe,seq=0xd7), length 108
 
+```  
+Check Security associations--  
+```bash
+root@OpenWrt:/etc/racoon# setkey -DP
+10.244.19.196[any] 10.244.19.214[any] 255
+	in ipsec
+	esp/transport//require
+	created: May 13 14:58:44 2015  lastused: May 13 14:59:04 2015
+	lifetime: 0(s) validtime: 0(s)
+	spid=56 seq=1 pid=2605
+	refcnt=3
+10.244.19.214[any] 10.244.19.196[any] 255
+	out ipsec
+	esp/transport//require
+	created: May 13 14:58:44 2015  lastused: May 13 14:59:04 2015
+	lifetime: 0(s) validtime: 0(s)
+	spid=49 seq=2 pid=2605
+	refcnt=3
 ```
 
 ##References:  
