@@ -124,9 +124,9 @@ Once Racoon is running, you can start IPOP in the regular manner for switchmode 
 2015-05-13 14:47:37: INFO: IPsec-SA established: ESP/Transport 10.244.19.214[500]->10.244.19.196[500] spi=5110974(0x4dfcbe)
 
 ```  
-Note both the   "ISAKMP-SA established 10.244.19.214[500]-10.244.19.196[500]" which denotes successful phase1 and "INFO: IPsec-SA established: ESP/Transport 10.244.19.214[500]->10.244.19.196[500] spi=56292994(0x35af682)" phase2 stages.
-  
-TCPdump output when sending ping messages between client nodes as captured on the router.
+Note both the   "ISAKMP-SA established 10.244.19.214[500]-10.244.19.196[500]" which denotes successful phase1 and "INFO: IPsec-SA established: ESP/Transport 10.244.19.214[500]->10.244.19.196[500] spi=56292994(0x35af682)" phase2 stages respectively.
+    
+tcp-dump output when sending ICMP messages between client nodes as captured on the router.
 ```bash
 root@OpenWrt:/etc/racoon# tcpdump -ni any -v esp
 tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 65535 bytes
