@@ -114,7 +114,7 @@ To check current security associations.
 ```bash
  setkey -DP
 ```    
-Once Racoon is running, you can start IPOP in the regular manner and it will start initiating connections with remote peer and deploying policies dor securing the traffic.  
+Once Racoon is running, you can start IPOP in the regular manner and it will start initiating connections with remote peer and deploying policies for securing the traffic.  
 
 ##References:  
 1. [Using the Racoon IKE/ISAKMP daemon](http://www.mad-hacking.net/documentation/linux/networking/ipsec/using-racoon-psk.xml)  
