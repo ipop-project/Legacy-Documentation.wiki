@@ -1,16 +1,16 @@
 # Introduction  
 
-This article is about deploying IPsec/Racoon with L2-IPOP switch-mode, due to the nature of L2 switching and IPsec being an IP layer application, it is not possible to make configurations with IPOP endpoints and address space. We have to manually create certificates, and configure racoon with the local routers public endpoint. This approach will not be helpful if the router keeps moving and consequently changes it's public endpoint. Additional methods introduced in the controller will determine public endoints of remote routers and deploy security policies on the local router automatically.
+This article describes how to deploying IPsec/Racoon on an OpenWRT+IPOP device operating in L2-IPOP switch-mode. Due to the nature of L2 switching and IPsec being an IP-layer protocol, it is not possible to make configurations with IPOP endpoints and address space. Instead, it is possible to create certificates, and configure racoon with the routers public endpoints. This approach assumes routers have static public IP endpoints - to support scenarios where the router keeps moving and consequently changes its public endpoint, additional support needs to be developed. Additional methods introduced in the GroupVPN controller determine public endpoints of remote routers and deploy security policies on the local router automatically.
   
 ## Installation and Configuration 
-Default installation of racoon puts the configuration file under '/etc/' folder. To make it work on OpenWRT we would have to install the below packages. Below commands are for openWRT.
+Default installation of racoon puts the configuration file under '/etc/' folder. To make it work on OpenWRT, you need to install the packages referred below. Below commands are for OpenWRT.
 
 ```bash
 opkg update
 opkg install ipsec-tools
 opkg install kmod-ipsec4
 ```  
-A reboot will be required to insert the kernel modules. If deploying for containers in Linux environment racoon will have to be installed separately.
+A reboot is required to insert the kernel modules. If deploying for containers in Linux environment racoon needs to be installed separately.
 
 ## racoon.conf  
 ```bash
@@ -68,7 +68,7 @@ The entity owning the rootCA can than service this request and create a signed c
 ```bash
 openssl x509 -req -in device.csr -CA rootCA.pem -CAkey rootCA.key -CAcreateserial -out cert.pem -days 500
 ```  
-Now place the rootCA.pem, peer certificate and key in "/etc/racoon/certs", create the path if it does not exists.It must look like below.
+Now place the rootCA.pem, peer certificate and key in "/etc/racoon/certs", create the path if it does not exist. It must look like:
 ```bash
 root@OpenWrt:/etc/racoon# cd /etc/racoon/certs/
 root@OpenWrt:/etc/racoon/certs# ls
@@ -78,7 +78,7 @@ root@OpenWrt:/etc/racoon/certs#
 ```  
 
 
-To do manual security-association management below script could be used. The controller will otherwise automatically take care of it. 
+To do manual security-association management, the script below script can be used. The controller will otherwise automatically take care of it. 
 ```bash
 #! /bin/bash
 setkey -c << EOF
@@ -88,7 +88,7 @@ spdadd 10.244.19.214/32 10.244.19.196/32 any -P out ipsec esp/transport//require
 spdadd 10.244.19.196/32 10.244.19.214/32 any -P in  ipsec esp/transport//require ;
 EOF
 ```
-Once racoon daemon is running, you can use execute the script to add security associations. For "out" rule first field is local address range, followed by remote address range on which IPsec is to be enforced. For in the first field is remote followed by local. We use ESP-Transport mode. For Open-WRT replace "bash" by "sh" in the leading line. The above file should have permissions as shown below. 
+Once the racoon daemon is running, you can use execute the script to add security associations. For "out" rule first field is local address range, followed by remote address range on which IPsec is to be enforced. For in the first field is remote followed by local. We use ESP-Transport mode. For Open-WRT replace "bash" by "sh" in the leading line. The above file should have permissions as shown below. 
 ```bash
 -rwx--x--x    1 root     root           219 May 13 14:38 setkey.sh
 ``` 
