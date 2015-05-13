@@ -1,17 +1,27 @@
-# Configuration files    
-Default installation of racoon puts the configuration file under '/etc/' folder. To make it work on OpenWRT we would have to install the below packages.
+# Introduction  
+
+This article is about deploying IPsec/Racoon with L2-IPOP switch-mode, due to the nature of L2 switching and IPsec being an IP layer application, it is not possible to make configurations with IPOP endpoints and address space. We have to manually create certificates, and configure racoon with the local routers public endpoint. This approach will not be helpful if the router keeps moving and consequently changes it's public endpoint. Additional methods introduced in the controller will determine public endoints of remote routers and deploy security policies on the local router automatically.
+  
+## Installation and Configuration 
+Default installation of racoon puts the configuration file under '/etc/' folder. To make it work on OpenWRT we would have to install the below packages. Below commands are for openWRT.
 
 ```bash
 opkg update
 opkg install ipsec-tools
 opkg install kmod-ipsec4
 ```  
-A reboot will be required to insert the kernel modules.
+A reboot will be required to insert the kernel modules. If deploying for containers in Linux environment racoon will have to be installed separately.
 
 ## racoon.conf  
 ```bash
 path pre_shared_key "/etc/racoon/psk.txt";
 path certificate "/etc/racoon/certs";
+
+listen
+{   # public IP endpoint for self.
+    isakmp 192.168.2.1 [500];
+    isakmp_natt 192.168.2.1 [4500];
+}
 
 remote anonymous {
         proposal {
@@ -37,7 +47,7 @@ sainfo anonymous {
 Root key  
 
 ```bash
-sudo openssl genrsa -out rootCA.key 2048
+ openssl genrsa -out rootCA.key 2048
 ```  
 Root certificate  
 ```bash
@@ -92,7 +102,7 @@ IPsec racoon daemon is already running, ensure that no un-wanted security associ
 
 Start racoon in Foreground
 ```bash
-sudo /usr/sbin/racoon -F
+ /usr/sbin/racoon -F
 ```
 OR   
 Start racoon in background.
@@ -101,7 +111,16 @@ sudo /etc/init.d/racoon start
 ```   
 To check current security associations.  
 ```bash
-sudo setkey -D
-```
+ setkey -DP
+```    
+Once Racoon is running, you can start IPOP in the regular manner and it will start initiating connections with remote peer and deploying policies dor securing the traffic.  
+
+##References:  
+1. [Using the Racoon IKE/ISAKMP daemon](http://www.mad-hacking.net/documentation/linux/networking/ipsec/using-racoon-psk.xml)  
+
+2. [Building a tunnelled VPN using ESP (static IPs, through NAT)](http://www.mad-hacking.net/documentation/linux/networking/ipsec/nat-vpn.xml)   
+ 
+3. [Racoon.conf Man page](http://www.kame.net/racoon/racoon.conf.5)
+
 
 
