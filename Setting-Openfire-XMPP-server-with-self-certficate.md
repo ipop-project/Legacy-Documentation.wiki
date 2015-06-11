@@ -33,6 +33,8 @@ sudo passwd
 su
 ```
 
+
+Detailed information can be found [2] 
 ```
 mkdir /root/ca
 cd /root/ca
@@ -40,6 +42,38 @@ mkdir certs crl newcerts private
 chmod 700 private
 touch index.txt
 echo 1000 > serial
+wget https://github.com/ipop-project/ipop-scripts/raw/master/openssl_config/root-config.txt
+mv root-config.txt /root/ca/openssl.cnf
+```
+
+Create root key
+Remember the passphrase you used. 
+```
+openssl genrsa -aes256 -out private/ca.key.pem 4096
+chmod 400 private/ca.key.pem
+```
+
+now we create root certificate
+```
+openssl req -config openssl.cnf -key private/ca.key.pem -new -x509 -days 7300 -sha256 -extensions v3_ca -out certs/ca.cert.pem
+
+openssl req -config openssl.cnf -key private/ca.key.pem -new -x509 -days 7300 -sha256 -extensions v3_ca -out certs/ca.cert.pem
+Enter pass phrase for private/ca.key.pem:
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [GB]:US
+State or Province Name [England]:FLORIDA
+Locality Name []:
+Organization Name [Alice Ltd]:UF
+Organizational Unit Name []:ACIS
+Common Name []:IPOP ROOT CA
+Email Address []:
+
 ```
 
 References
