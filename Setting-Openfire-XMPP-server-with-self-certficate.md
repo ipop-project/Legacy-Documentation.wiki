@@ -76,6 +76,20 @@ Email Address []:
 $ chmod 444 certs/ca.cert.pem
 ```
 
+create intermediate pair 
+```
+$ mkdir /root/ca/intermediate
+```
+
+```
+$ cd /root/ca/intermediate
+$ mkdir certs crl csr newcerts private
+$ chmod 700 private
+$ touch index.txt
+$ echo 1000 > serial
+```
+
+
 References
 
 [1] https://www.digitalocean.com/community/tutorials/how-to-install-openfire-xmpp-server-on-a-debian-or-ubuntu-vps
