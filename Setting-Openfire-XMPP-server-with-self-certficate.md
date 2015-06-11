@@ -15,4 +15,4 @@ sudo dpkg -i openfire.deb
 
 After installation, you should be able to access openfire configuration page with browser(http://<IP address>:9090/)
 
-![openfire landing page](www.acis.ufl.edu/~xetron/image/images/xmpp-openfire/openfire00.png)
+![openfire landing page](www.acis.ufl.edu/~xetron/images/xmpp-openfire/openfire00.png)
