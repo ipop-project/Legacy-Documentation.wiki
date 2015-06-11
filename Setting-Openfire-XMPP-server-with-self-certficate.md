@@ -3,6 +3,16 @@ Prepare a server instance. In this exmaple I used Ubuntu 14.04 on chameleon clou
 Installing openfire. 
 
 ```
+sudo apt-get update
 sudo apt-get install default-jre
 ```
 
+Go to openfire web page(http://www.igniterealtime.org/downloads/index.jsp) and download openfire deb file. 
+```
+wget -O openfire.deb http://www.igniterealtime.org/downloadServlet?filename=openfire/openfire_3.10.0_all.deb
+sudo dpkg -i openfire.deb
+```
+
+After installation, you should be able to access openfire configuration page with browser(http://<IP address>:9090/)
+
+![openfire landing page](www.acis.ufl.edu/~xetron/image/images/xmpp-openfire/openfire00.png)
