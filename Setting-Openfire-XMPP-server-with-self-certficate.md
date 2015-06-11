@@ -16,3 +16,13 @@ sudo dpkg -i openfire.deb
 After installation, you should be able to access openfire configuration page with browser(http://<IP address>:9090/)
 
 ![openfire landing page](http://www.acis.ufl.edu/~xetron/www/images/xmpp-openfire/openfire00.png)
+
+I simply click "continue" all the way until finishing setup. 
+
+Now we create certificate. I refered this site[2] about creating certificate. 
+
+
+
+References
+[1] https://www.digitalocean.com/community/tutorials/how-to-install-openfire-xmpp-server-on-a-debian-or-ubuntu-vps
+[2] https://jamielinux.com/docs/openssl-certificate-authority/index.html#
