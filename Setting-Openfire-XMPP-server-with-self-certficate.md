@@ -87,6 +87,46 @@ $ mkdir certs crl csr newcerts private
 $ chmod 700 private
 $ touch index.txt
 $ echo 1000 > serial
+$ echo 1000 > /root/ca/intermediate/crlnumber
+```
+
+download config file detailed info is at [2] 
+```
+$ wget https://github.com/ipop-project/ipop-scripts/raw/master/openssl_config/intermediate-config.txt
+$ mv intermediate-config.txt /root/ca/intermediate/openssl.cnf
+```
+
+create pair
+```
+cd /root/ca
+openssl genrsa -aes256 -out intermediate/private/intermediate.key.pem 4096
+chmod 400 intermediate/private/intermediate.key.pem
+```
+now CSR
+The fields should be match with ROOT except the "COMMON NAME"  field which MUST be different. 
+
+
+```
+openssl req -config intermediate/openssl.cnf -new -sha256 -key intermediate/private/intermediate.key.pem -out intermediate/csr/intermediate.csr.pem
+Enter pass phrase for intermediate/private/intermediate.key.pem:
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [GB]:US
+State or Province Name [England]:FLORIDA
+Locality Name []:
+Organization Name [Alice Ltd]:UF
+Organizational Unit Name []:ACIS
+Common Name []:IPOP INTERMEDIATE CA
+Email Address []:
+```
+
+now certificate
+```
 ```
 
 
