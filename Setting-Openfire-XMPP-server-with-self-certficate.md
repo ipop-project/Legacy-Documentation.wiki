@@ -20,8 +20,27 @@ After installation, you should be able to access openfire configuration page wit
 I simply click "continue" all the way until finishing setup. 
 
 Now we create certificate. I refered this site[2] about creating certificate. 
+Creating certificate procedures is like this.
+one. create root pair(private key and public certificate)
+two. create intermediate certificate with using root certificate
+three. create server certificate and client certificate. 
 
+create root pair 
 
+For the ease of running command. Become root user. 
+```
+sudo passwd
+su
+```
+
+```
+mkdir /root/ca
+cd /root/ca
+mkdir certs crl newcerts private
+chmod 700 private
+touch index.txt
+echo 1000 > serial
+```
 
 References
 
