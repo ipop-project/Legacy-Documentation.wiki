@@ -24,5 +24,7 @@ Now we create certificate. I refered this site[2] about creating certificate.
 
 
 References
+
 [1] https://www.digitalocean.com/community/tutorials/how-to-install-openfire-xmpp-server-on-a-debian-or-ubuntu-vps
+
 [2] https://jamielinux.com/docs/openssl-certificate-authority/index.html#
