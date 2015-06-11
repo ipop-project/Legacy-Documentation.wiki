@@ -131,7 +131,51 @@ openssl ca -config openssl.cnf -extensions v3_intermediate_ca -days 3650 -notext
 chmod 444 intermediate/certs/intermediate.cert.pem
 ```
 
+now server private key
+```
+$ cd /root/ca
+$ openssl genrsa -aes256 -out intermediate/private/xmpp_server.key.pem 2048
+$ chmod 400 intermediate/private/xmpp_server.key.pem
+```
 
+create server CSR
+```
+openssl req -config intermediate/openssl.cnf -key intermediate/private/xmpp_server.key.pem -new -sha256 -out intermediate/csr/xmpp_server.csr.pem 
+```
+
+```
+Enter pass phrase for intermediate/private/xmpp_server.key.pem:
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [GB]:US
+State or Province Name [England]:FLORIDA
+Locality Name []:
+Organization Name [Alice Ltd]:UF
+Organizational Unit Name []:ACIS
+Common Name []:XMPP SERVER
+Email Address []:
+
+```
+
+now finally certificate
+```
+openssl ca -config intermediate/openssl.cnf -extensions server_cert -days 375 -notext -md sha256 -in intermediate/csr/xmpp_server.csr.pem -out intermediate/certs/xmpp_server.cert.pem
+chmod 444 intermediate/certs/xmpp_server.cert.pem
+```
+
+create client certificate 
+at first key
+
+```
+ cd /root/ca
+openssl req -config intermediate/openssl.cnf -key intermediate/private/alice.key.pem -new -sha256 -out intermediate/csr/alice.csr.pem
+chmod 400 intermediate/private/alice.key.pem
+```
 
 References
 
