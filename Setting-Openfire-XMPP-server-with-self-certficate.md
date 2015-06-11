@@ -57,7 +57,6 @@ now we create root certificate
 ```
 openssl req -config openssl.cnf -key private/ca.key.pem -new -x509 -days 7300 -sha256 -extensions v3_ca -out certs/ca.cert.pem
 
-openssl req -config openssl.cnf -key private/ca.key.pem -new -x509 -days 7300 -sha256 -extensions v3_ca -out certs/ca.cert.pem
 Enter pass phrase for private/ca.key.pem:
 You are about to be asked to enter information that will be incorporated
 into your certificate request.
@@ -74,6 +73,7 @@ Organizational Unit Name []:ACIS
 Common Name []:IPOP ROOT CA
 Email Address []:
 
+chmod 444 certs/ca.cert.pem
 ```
 
 References
