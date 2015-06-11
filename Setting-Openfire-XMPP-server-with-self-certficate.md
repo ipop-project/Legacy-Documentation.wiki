@@ -3,14 +3,14 @@ Prepare a server instance. In this exmaple I used Ubuntu 14.04 on chameleon clou
 Installing openfire. 
 
 ```
-sudo apt-get update
-sudo apt-get install default-jre
+$ sudo apt-get update
+$ sudo apt-get install default-jre
 ```
 
 Go to openfire web page(http://www.igniterealtime.org/downloads/index.jsp) and download openfire deb file. 
 ```
-wget -O openfire.deb http://www.igniterealtime.org/downloadServlet?filename=openfire/openfire_3.10.0_all.deb
-sudo dpkg -i openfire.deb
+$wget -O openfire.deb http://www.igniterealtime.org/downloadServlet?filename=openfire/openfire_3.10.0_all.deb
+$ sudo dpkg -i openfire.deb
 ```
 
 After installation, you should be able to access openfire configuration page with browser(http://<IP address>:9090/)
@@ -29,33 +29,33 @@ create root pair
 
 For the ease of running command. Become root user. 
 ```
-sudo passwd
-su
+$ sudo passwd
+$ su
 ```
 
 
 Detailed information can be found [2] 
 ```
-mkdir /root/ca
-cd /root/ca
-mkdir certs crl newcerts private
-chmod 700 private
-touch index.txt
-echo 1000 > serial
-wget https://github.com/ipop-project/ipop-scripts/raw/master/openssl_config/root-config.txt
-mv root-config.txt /root/ca/openssl.cnf
+$ mkdir /root/ca
+$ cd /root/ca
+$ mkdir certs crl newcerts private
+$ chmod 700 private
+$ touch index.txt
+$ echo 1000 > serial
+$ wget https://github.com/ipop-project/ipop-scripts/raw/master/openssl_config/root-config.txt
+$ mv root-config.txt /root/ca/openssl.cnf
 ```
 
 Create root key
 Remember the passphrase you used. 
 ```
-openssl genrsa -aes256 -out private/ca.key.pem 4096
-chmod 400 private/ca.key.pem
+$ openssl genrsa -aes256 -out private/ca.key.pem 4096
+$ chmod 400 private/ca.key.pem
 ```
 
 now we create root certificate
 ```
-openssl req -config openssl.cnf -key private/ca.key.pem -new -x509 -days 7300 -sha256 -extensions v3_ca -out certs/ca.cert.pem
+$ openssl req -config openssl.cnf -key private/ca.key.pem -new -x509 -days 7300 -sha256 -extensions v3_ca -out certs/ca.cert.pem
 
 Enter pass phrase for private/ca.key.pem:
 You are about to be asked to enter information that will be incorporated
@@ -73,7 +73,7 @@ Organizational Unit Name []:ACIS
 Common Name []:IPOP ROOT CA
 Email Address []:
 
-chmod 444 certs/ca.cert.pem
+$ chmod 444 certs/ca.cert.pem
 ```
 
 References
