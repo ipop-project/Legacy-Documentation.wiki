@@ -1,5 +1,5 @@
 
-### THIS DOCUMENT IS ON PROGRESS AND NOT CONFIRMED TO WORKING
+**### THIS DOCUMENT IS ON PROGRESS AND NOT CONFIRMED WORKING**
 
 Prepare a server instance. In this exmaple I used Ubuntu 14.04 on chameleon cloud virtual machine. 
 
