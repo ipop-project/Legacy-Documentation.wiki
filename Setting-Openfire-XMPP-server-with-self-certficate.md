@@ -177,6 +177,37 @@ openssl req -config intermediate/openssl.cnf -key intermediate/private/alice.key
 chmod 400 intermediate/private/alice.key.pem
 ```
 
+next CSR
+```
+cd /root/ca
+openssl req -config intermediate/openssl.cnf -key intermediate/private/alice.key.pem -new -sha256 -out intermediate/csr/alice.csr.pem
+```
+
+```
+Enter pass phrase for intermediate/private/alice.key.pem:
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [GB]:US
+State or Province Name [England]:FLORIDA
+Locality Name []:
+Organization Name [Alice Ltd]:UF
+Organizational Unit Name []:ACIS
+Common Name []:alice
+Email Address []:
+
+```
+
+create certificate
+```
+openssl ca -config intermediate/openssl.cnf -extensions usr_cert -days 375 -notext -md sha256 -in intermediate/csr/alice.csr.pem -out intermediate/certs/alice.cert.pem
+chmod 444 intermediate/certs/alice.cert.pem
+```
+
 References
 
 [1] https://www.digitalocean.com/community/tutorials/how-to-install-openfire-xmpp-server-on-a-debian-or-ubuntu-vps
