@@ -33,6 +33,8 @@ Don't forget to add "switchmode": 1 in the config file
 }
 ```
 
+Now run the ipop. 
+
 Add ipop tap to the br1
 ```
 $ sudo brctl addif br1 ipop
@@ -51,5 +53,5 @@ For example, you can use address as below.
 192.168.4.12 for IPOP node (in config file)
 
 NB
-1. Every time you termiinate and rerun the ipop, don't forget to attach ipop tap to br1. 
-2. Inside the instance, eth0 should have different MAC address. 
+Every time you termiinate and rerun the ipop, don't forget to attach ipop tap to br1. 
+Inside the instance, eth0 should have different MAC address. 
