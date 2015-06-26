@@ -50,3 +50,5 @@ For example, you can use address as below.
 192.168.4.13 for KVM instance
 192.168.4.12 for IPOP node (in config file)
 
+NB
+1. Every time you termiinate and rerun the ipop, don't forget to attach ipop tap to br1. 
