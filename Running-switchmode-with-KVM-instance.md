@@ -43,3 +43,10 @@ br1		8000.1ae372335c37	no		ipop
 $
 ```
 
+Now finished with one IPOP switchmode. Repeat above with the other IPOP node. Note that you should avoid the IPv4 address conflict. 
+
+For example, you can use address as below.
+192.168.4.11 for br1 and gateway
+192.168.4.13 for KVM instance
+192.168.4.12 for IPOP node (in config file)
+
