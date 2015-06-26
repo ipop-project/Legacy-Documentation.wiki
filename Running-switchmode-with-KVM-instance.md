@@ -52,3 +52,4 @@ For example, you can use address as below.
 
 NB
 1. Every time you termiinate and rerun the ipop, don't forget to attach ipop tap to br1. 
+2. Inside the instance, eth0 should have different MAC address. 
