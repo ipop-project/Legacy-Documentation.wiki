@@ -33,4 +33,14 @@ Don't forget to add "switchmode": 1 in the config file
 }
 ```
 
+Add ipop tap to the br1
+```
+$ sudo brctl addif br1 ipop
+$ brctl show
+bridge name	bridge id		STP enabled	interfaces
+br1		8000.1ae372335c37	no		ipop
+							tap0
+virbr0		8000.000000000000	yes		
+$
+```
 
