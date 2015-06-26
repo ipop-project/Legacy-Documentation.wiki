@@ -23,3 +23,14 @@ Assign IP address of bridge. Note that this address should be the same as the de
 ```bash
 sudo ifconfig br1 192.168.4.1 
 ```
+
+Don't forget to add "switchmode": 1 in the config file
+```bash
+{ 
+   ...
+   "switchmode": 1
+   ...
+}
+```
+
+
