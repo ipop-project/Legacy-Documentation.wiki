@@ -29,6 +29,7 @@ Don't forget to add "switchmode": 1 in the config file
 { 
    ...
    "switchmode": 1
+   "network_ignore_list": ["br1"]
    ...
 }
 ```
