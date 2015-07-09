@@ -10,7 +10,9 @@ If you have enough storage, one way is to have extFS on uSD card or USB drive, i
 ## Getting things started  
 
 See building code section on wiki page to build the code for your platform, and download the latest controllers, if you have not done it yet.  
-Once you have the binary and controllers we can start with configuration,to begin with one has to ensure that the subnet in which router allocates addresses to the client and the IPOP subnet and address are in the same range. Also ensure that addresses allocated to clients do not conflict with others in the IPOP network.Below is a sample config file.  
+Once you have the binary and controllers we can start with configuration,to begin with one has to ensure that the subnet in which router allocates addresses to the client and the IPOP subnet and address are in the same range. Also ensure that addresses allocated to clients do not conflict with others in the IPOP network.Below is a sample config file. 
+Note that you need to specify "switchmode" and includes your bridge interface name(on which your clients attached) in "network_ignore_list". 
+
 ```bash
 root@OpenWrt:/etc/controllers/src# cat config.json 
 {
@@ -22,6 +24,7 @@ root@OpenWrt:/etc/controllers/src# cat config.json
     "ip4_mask": 24,
     "controller_logging": "DEBUG",
     "switchmode":1
+    "network_ignore_list": ["br-lan", "lxcbr0"]
 }
 ```  
   
