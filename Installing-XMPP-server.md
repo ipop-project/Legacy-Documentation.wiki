@@ -8,20 +8,29 @@ These instructions have only been tested on Ubuntu 12.04
 
 ## Install and configure ejabberd
 
-1.  Install ejabberd on Ubuntu 12.04
+1.  Install ejabberd on Ubuntu
 
     ```bash
     sudo apt-get update
     sudo apt-get install ejabberd
     ```
 
-2.  Update the ejabberd configuration file
+2.  Determine the version of ejabberd
+
+    ```bash
+    sudo ejabberdctl status
+    ```
+
+3.  Update the ejabberd configuration file
 
     This sets up the ejabberd admin user "ipopuser" and host "ejabberd". You can configure these parameters with different values, but keep in mind that other tutorials in our documentation assume the XMPP server has been configured with ipopuser and ejabberd.
  
+
+    For ejabberd earlier than ejabberd 14.07:
     ```bash
     sudo vi /etc/ejabberd/ejabberd.cfg
-
+    ```
+    ```bash
     #update lines with ipopuser and ejabberd host
     %% Admin user
     {acl, admin, {user, "ipopuser", "ejabberd"}}.
@@ -30,10 +39,33 @@ These instructions have only been tested on Ubuntu 12.04
     {hosts, ["localhost", "ejabberd"]}.
     ```
 
-3.  Add the following to the ejabberd.cfg file to enable STUN on UDP port 3478
+    For ejabberd 14.07 and later:
+    ```bash
+    sudo vi /etc/ejabberd/ejabberd.yml
+    ```
+    ```bash
+    #update lines with ipopuser and ejabberd host
+    #in the served hostnames section
+    hosts:
+      - "localhost"
+      - "ejabberd"
+
+    ...
+
+    #in the access control lists section
+      admin:
+        user:
+            - "": "localhost"
+            - "ipopuser": "ejabberd
+    ```
+
+4.  Add the following to the configuration file to enable STUN on UDP port 3478
+
+    For ejabberd earlier than ejabberd 14.07:
     ```bash
     sudo vi /etc/ejabberd/ejabberd.cfg
-
+    ```
+    ```bash
     {listen,
      [
       {5222, ejabberd_c2s, [
@@ -48,7 +80,31 @@ These instructions have only been tested on Ubuntu 12.04
       {{3478, udp}, ejabberd_stun, []},
     ```
 
-3.  (Optional) Create a new self-signed certificate. If you change the hostname from _ejabberd_
+    For ejabberd 14.07 and later:
+    ```bash
+    sudo vi /etc/ejabberd/ejabberd.yml
+    ```
+    ```bash
+    #in the listening ports section
+    listen:
+      -
+        port: 3478
+        transport: udp
+        module: ejabberd_stun
+    ```
+
+5.  (For ejabberd 14.07 and later only) Enable mod_admin_extra for extra ejabberd commands
+
+    ```bash
+    sudo vi /etc/ejabberd/ejabberd.yml
+    ```
+    ```bash
+    #in the modules section
+    modules:
+      mod_admin_extra: {}
+    ```
+
+6.  (Optional) Create a new self-signed certificate. If you change the hostname from _ejabberd_
     to something else, you need to create a new self-signed certificate and set CN (common name) to
     the new hostname that you have chosen and place it under /ect/ejabberd
 
@@ -56,19 +112,19 @@ These instructions have only been tested on Ubuntu 12.04
     openssl req -x509 -nodes -days 3650 -newkey rsa:1024 -keyout ejabberd.pem -out ejabberd.pem
     ```
 
-4.  Restart ejabberd service
+7.  Restart ejabberd service
 
     ```bash
     sudo service ejabberd restart
     ```
 
-5.  Create your admin user
+8.  Create your admin user
 
     ```bash
     sudo ejabberdctl register ipopuser ejabberd password
     ```
 
-6.  Useful ejabberd commands: create additional users and relationships, check who is online
+9.  Useful ejabberd commands: create additional users and relationships, check who is online
 
     You can add more users to the XMPP server with the ejabberdctl command as shown below:
 
@@ -82,6 +138,13 @@ These instructions have only been tested on Ubuntu 12.04
     ```
     sudo ejabberdctl add-rosteritem alice ejabberd bob ejabberd bob svpn both
     sudo ejabberdctl add-rosteritem bob ejabberd alice ejabberd alice svpn both
+    ```
+
+    For ejabberd 14.07 and later, you can also create a shared roster group to establish social links among all users in a group.
+
+    ```
+    sudo ejabberdctl srg_create ipop_vpn ejabberd ipop_vpn ipop_vpn ipop_vpn
+    sudo ejabberdctl srg_user_add @all@ ejabberd ipop_vpn ejabberd
     ```
 
     To check which users are online:
@@ -127,3 +190,4 @@ Once the XMPP server is configured and users are created, you need to configure 
 
 You can also [[setup a TURN server|Installing TURN Server]] in cases where your
 network firewall does not allow direct connections.
+
