@@ -10,6 +10,11 @@ Assign IP address. I"m going to use IP address range 192.168.4.0/24 for the over
 sudo ifconfig eth0 192.168.4.3
 ```
 
+At this point, IPOP does not have path MTU discovery feature. So endpoint interface need to match MTU size with ipop interface. 
+```bash
+sudo ifconfig eth0 mtu 1280 up
+```
+
 Add default Gateway. Note that the default GW address should be the bridge address of which the instance attached to. 
 ```bash
 sudo route add default gw 192.168.4.1 eth0 
