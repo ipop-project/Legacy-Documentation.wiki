@@ -39,9 +39,12 @@ Don't forget to add "switchmode": 1 in the config file
 }
 ```
 
-Now run the ipop. 
-```
+Now run the ipop-tincan binary. 
+```bash
 $ sudo ./ipop-tincan
+```
+And runs the controller.
+```bash 
 $ gvpn_controllers -c config.json
 ```
 
