@@ -40,6 +40,10 @@ Don't forget to add "switchmode": 1 in the config file
 ```
 
 Now run the ipop. 
+```
+$ sudo ./ipop-tincan
+$ gvpn_controllers -c config.json
+```
 
 Add ipop tap to the br1
 ```
