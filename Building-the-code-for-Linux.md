@@ -60,7 +60,7 @@ These instructions are derived from these links:
     export PATH="$HOME/.pyenv/bin:$PATH"
     eval "$(pyenv init -)"
     eval "$(pyenv virtualenv-init -)"
-    yum install zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel mysql-devel
+    yum install zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel mysql-devel patch
     pyenv install 2.7.9
     pyenv local 2.7.9
     ```
