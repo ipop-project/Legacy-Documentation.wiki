@@ -1,0 +1,114 @@
+1.Loging to Cloudlab.
+2. Click “change profile”
+3. Select one profile. I choose “OnePC-Ubuntu14”. It is one baremetal ubuntu x86 architecture 14.04LTS node.
+4. Click “Next”
+5. Change cluster to “Apt UTAH”, where the profile is available to deploy. 
+5. Click “Finish”
+6. Click “list View” tap
+7. using the ssh to connect to the machine
+8. sudo apt-get update
+9. sudo apt-get install qemu-kvm libvirt-bin
+10. Create a bridge name “br1”
+sudo brctl addbr br1
+11.  Change the size of MTU of device “br1”
+sudo ifconfig br1 mtu 1280
+12. Turn on the bridge device
+sudo ifconfig br1 up
+13. Download “ipop 15.01.01 ” latest release 
+wget https://github.com/ipop-project/downloads/releases/download/v15.01.01/ipop-15.01.01_ubuntu14.tar.gz
+14. Extract the compressed file
+tar xzvf ipop-15.01.01_ubuntu14.tar.gz
+15. move to the directory
+cd ipop-15.01.01_ubuntu14/ 
+16 Download the latest development ipop-tincan or compile it by yourself. 
+wget -O ipop-tincan http://www.acis.ufl.edu/~xetron/koheiichikawa/ipop-tincan
+
+16. Download the “run.sh” script to run ipop-tincan and controller as daemon
+wget https://github.com/ipop-project/ipop-scripts/raw/master/run.sh
+17. change the line in run.sh “./svpn_controller” to “./gvpn_controller” and change the user name “ubuntu” to your username
+18. change the metadata of run.sh to make it executable.
+chmod +x run.sh
+19. Create config file
+vi config.json
+20. contents of the config file. Don’t forget to change the “ip4” address. 
+{
+        "ip4_mask": 16, 
+        "ip4": "10.3.2.5", 
+        "xmpp_host": "xmpp.ipop-project.org", 
+        "xmpp_username": "kpragma_test_01@xmpp.ipop-project.org", 
+        "turn": [
+            {
+                "server": "128.227.73.142:19302", 
+                "user": "turn1", 
+                "pass": "ShrR4754shcTr"
+            }
+        ], 
+        "sec": true, 
+        "tincan_logging": 2, 
+        "xmpp_password": "tuux2ds47jv7vetjo7dx", 
+        "controller_logging": "DEBUG", 
+        "switchmode": 1,
+        "network_ignore_list": ["br1"],
+        "xmpp_username_short": "kpragma_test_01"
+}
+21. run the script
+sudo ./run.sh
+22. Attach the “ipop” tap device to bridge “br1”
+sudo brctl addif br1 ipop
+22. create a blank image file
+qemu-img create -f raw compute-uf.img 50G
+23. create xml file for VM
+<domain type='kvm'>
+      <name>compute-uf-1</name>
+      <memory unit='KiB'>2097152</memory>
+      <currentMemory unit='KiB'>2097152</currentMemory>
+      <vcpu placement='static'>2</vcpu>
+      <os>
+        <type arch='x86_64'>hvm</type>
+        <boot dev='network'/>
+        <boot dev='hd'/>
+      </os>
+      <features>
+        <acpi/>
+        <apic/>
+        <pae/>
+      </features>
+      <clock offset='utc'/>
+      <on_poweroff>destroy</on_poweroff>
+      <on_reboot>restart</on_reboot>
+      <on_crash>restart</on_crash>
+      <devices>
+        <emulator>/usr/bin/kvm</emulator>
+        <disk type='file' device='disk'>
+          <driver name='qemu' type='raw' cache='none'/>
+          <source file='/users/kyuho/ipop-15.01.01_ubuntu14/compute-uf-1.img'/>
+          <target dev='vda' bus='virtio'/>
+        </disk>
+        <controller type='usb' index='0'>
+        </controller>
+        <interface type='bridge'>
+          <mac address='52:54:00:11:22:33'/>
+          <source bridge='br1'/>
+          <model type='virtio'/>
+        </interface>
+        <serial type='pty'>
+          <target port='0'/>
+        </serial>
+        <console type='pty'>
+          <target type='serial' port='0'/>
+        </console>
+        <input type='mouse' bus='ps2'/>
+        <graphics type='vnc' port='-1' autoport='yes' listen='0.0.0.0'/>
+        <video>
+          <model type='cirrus' vram='9216' heads='1'/>
+        </video>
+        <memballoon model='virtio'>
+        </memballoon>
+      </devices>
+    </domain>
+
+
+23. define VM
+virsh define compute-uf.xml
+
+How long does it take to boot up?
