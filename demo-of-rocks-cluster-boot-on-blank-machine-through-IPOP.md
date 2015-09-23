@@ -1,6 +1,8 @@
-1.Loging to Cloudlab.
+This tutorial shows the steps for booting up rocks cluster from blank virtual/physical machine through IPOP. I assume you use cloudlab for blank machine. 
+ 
+1. Loging to Cloudlab.
 2. Click “change profile”
-3. Select one profile. I choose “OnePC-Ubuntu14”. It is one baremetal ubuntu x86 architecture 14.04LTS node.
+3. Select one profile. I choose “OnePC-Ubuntu14”. It is baremetal ubuntu x86 architecture 14.04LTS node.
 4. Click “Next”
 5. Change cluster to “Apt UTAH”, where the profile is available to deploy. 
 5. Click “Finish”
