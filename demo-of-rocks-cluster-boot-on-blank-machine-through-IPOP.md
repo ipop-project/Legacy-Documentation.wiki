@@ -13,7 +13,8 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 sudo apt-get update
 sudo apt-get install qemu-kvm libvirt-bin
 ```
-10. Create a bridge name “br1”
+1. 1. 
+10. Create a bridge name “br1”1. 
 sudo brctl addbr br1
 11.  Change the size of MTU of device “br1”
 sudo ifconfig br1 mtu 1280
