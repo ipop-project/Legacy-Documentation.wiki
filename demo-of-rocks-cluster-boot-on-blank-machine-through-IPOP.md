@@ -50,14 +50,18 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  cd ipop-15.01.01_ubuntu14/
  ```
  
-16 Download the latest development ipop-tincan or compile it by yourself. You don't need this step after 15.10 release. 
+16. Download the latest development ipop-tincan or compile it by yourself. You don't need this step after 15.10 release. 
 
  ```bash
  wget -O ipop-tincan http://www.acis.ufl.edu/~xetron/koheiichikawa/ipop-tincan
  ```
 
 16. Download the “run.sh” script to run ipop-tincan and controller as daemon
-wget https://github.com/ipop-project/ipop-scripts/raw/master/run.sh
+
+ ```bash
+ wget https://github.com/ipop-project/ipop-scripts/raw/master/run.sh
+ ```
+
 17. change the line in run.sh “./svpn_controller” to “./gvpn_controller” and change the user name “ubuntu” to your username
 18. change the metadata of run.sh to make it executable.
 chmod +x run.sh
