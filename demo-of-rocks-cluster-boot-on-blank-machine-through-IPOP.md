@@ -118,7 +118,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  qemu-img create -f raw compute-uf.img 50G
  ```
 
-23. create xml file (compute-ufl.xml) for KVM guest. Change \<name> <source file>, <mac address>, <>graphic type> stanza for your environment
+23. create xml file (compute-ufl.xml) for KVM guest. Change \<name>, \<source file>, \<mac address>, \<graphic type> stanza for your environment
 
  ```xml
  <domain type='kvm'>
