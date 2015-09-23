@@ -10,14 +10,14 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 1. using the ssh to connect to the machine
 1. Install necessary packages
 
- ```bash
+ ```
  sudo apt-get update
  sudo apt-get install qemu-kvm libvirt-bin
  ```
 
 1. Create a bridge name “br1”
 
- ```bash
+ ```
  sudo brctl addbr br1
  ```
 
@@ -28,52 +28,52 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  ```
 1. Turn on the bridge device
  
- ```bash
+ ```
  sudo ifconfig br1 up
  ```
 
 1. Download “ipop 15.01.01 ” latest release 
  
- ```bash
+ ```
  wget https://github.com/ipop-project/downloads/releases/download/v15.01.01/ipop-15.01.01_ubuntu14.tar.gz
  ```
 
 1. Extract the compressed file
 
- ```bash
+ ```
  tar xzvf ipop-15.01.01_ubuntu14.tar.gz
  ```
 
 1. chjange to the directory
 
- ```bash
+ ```
  cd ipop-15.01.01_ubuntu14/
  ```
  
 1. Download the latest development ipop-tincan or compile it by yourself. You don't need this step after 15.10 release. 
 
- ```bash
+ ```
  wget -O ipop-tincan http://www.acis.ufl.edu/~xetron/koheiichikawa/ipop-tincan
  ```
 
 1. Download the “run.sh” script to run ipop-tincan and controller as daemon
 
- ```bash
+ ```
  wget https://github.com/ipop-project/ipop-scripts/raw/master/run.sh
  ```
 
 1. change the line in run.sh “./svpn_controller” to “./gvpn_controller” and change the user name “ubuntu” to your username
 1. Make run.sh executable.
  
- ```bash
+ ```
  chmod +x run.sh
  ```
 
 1. Create config file
 
- ``bash
+ ```
  vi config.json
- ``
+ ```
 
 1. contents of the config file. Note that you need to set the “ip4” address that in the subnet of IPOP overlay address range and not conflict with other IPOP nodes.
 
@@ -102,18 +102,25 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 
 21. run the script
 
- ```bash
+ ```
  sudo ./run.sh
  ```
 
 22. Attach the “ipop” tap device to bridge “br1”
- ```command
+
+ ```
  sudo brctl addif br1 ipop
  ```
-22. create a blank image file
-qemu-img create -f raw compute-uf.img 50G
+
+22. create a blank image file. Note that the created file does not take up actual 50GB space. 
+
+ ```
+ qemu-img create -f raw compute-uf.img 50G
+ ```
+
 23. create xml file for VM
-<domain type='kvm'>
+```xml
+ <domain type='kvm'>
       <name>compute-uf-1</name>
       <memory unit='KiB'>2097152</memory>
       <currentMemory unit='KiB'>2097152</currentMemory>
@@ -161,7 +168,7 @@ qemu-img create -f raw compute-uf.img 50G
         </memballoon>
       </devices>
     </domain>
-
+ ```
 
 23. define VM
 virsh define compute-uf.xml
