@@ -1,21 +1,22 @@
 This tutorial shows the steps for booting up rocks cluster from blank virtual/physical machine through IPOP. I assume you use cloudlab for blank machine. 
  
 1. Loging to Cloudlab.
-2. Click “change profile”
-3. Select one profile. I choose “OnePC-Ubuntu14”. It is baremetal ubuntu x86 architecture 14.04LTS node.
-4. Click “Next”
-5. Change cluster to “Apt UTAH”, where the profile is available to deploy. 
-5. Click “Finish”
-6. Click “list View” tap
-7. using the ssh to connect to the machine
+1. Click “change profile”
+1. Select one profile. I choose “OnePC-Ubuntu14”. It is baremetal ubuntu x86 architecture 14.04LTS node.
+1. Click “Next”
+1. Change cluster to “Apt UTAH”, where the profile is available to deploy. 
+1. Click “Finish”
+1. Click “list View” tap
+1. using the ssh to connect to the machine
 1. Install necessary packages
  ```bash
  sudo apt-get update
  sudo apt-get install qemu-kvm libvirt-bin
  ```
-1. 1. 
-10. Create a bridge name “br1”1. 
-sudo brctl addbr br1
+1. Create a bridge name “br1”
+ ```bash
+ sudo brctl addbr br1
+ ```
 11.  Change the size of MTU of device “br1”
 sudo ifconfig br1 mtu 1280
 12. Turn on the bridge device
