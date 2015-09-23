@@ -174,13 +174,13 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 23. define VM
 
  ```
- virsh define compute-uf.xml
+ sudo virsh define compute-uf.xml
  ```
 
 24. start VM
 
  ```
- virsh start compute-ufl.xml
+ sudo virsh start compute-ufl.xml
  ```
 
 25. If everything is correct, network interface vnet# is created. If you can see the RX/TX packets increasing in this network interface, the guest is retrieving image from the frontend server. If the packets are only a few, then PXC/BOOTP/DHCP is wrong. 
