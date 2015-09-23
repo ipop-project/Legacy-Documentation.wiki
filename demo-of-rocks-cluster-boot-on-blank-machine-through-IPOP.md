@@ -194,7 +194,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 27. It takes around 10 minutes to finish boot up. 
 
 
-**# Issues**
+# Issues
 
 **1. We don't have any credential (username/password) for the newly created guest KVM. **
 
