@@ -118,7 +118,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  qemu-img create -f raw compute-uf.img 50G
  ```
 
-23. create xml file for VM
+23. create xml file (compute-ufl.xml) for KVM guest. Change <name> <source file>, <mac address>, <>graphic type> stanza for your environment
 
  ```xml
  <domain type='kvm'>
@@ -144,7 +144,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
         <emulator>/usr/bin/kvm</emulator>
         <disk type='file' device='disk'>
           <driver name='qemu' type='raw' cache='none'/>
-          <source file='/users/kyuho/ipop-15.01.01_ubuntu14/compute-uf-1.img'/>
+          <source file='/users/kyuho/ipop-15.01.01_ubuntu14/compute-uf.img'/>
           <target dev='vda' bus='virtio'/>
         </disk>
         <controller type='usb' index='0'>
@@ -172,6 +172,28 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  ```
 
 23. define VM
-virsh define compute-uf.xml
 
-How long does it take to boot up?
+ ```
+ virsh define compute-uf.xml
+ ```
+
+24. start VM
+
+ ```
+ virsh start compute-ufl.xml
+ ```
+
+25. If everything is correct, network interface vnet# is created. If you can see the RX/TX packets increasing in this network interface, the guest is retrieving image from the frontend server. If the packets are only a few, then PXC/BOOTP/DHCP is wrong. 
+
+26. If your blank machine has a public address, you can access just created guest machine through VNC. Run any VPN client machine and enter the public address with port number 5900-. You can see the opened port number with below command. 
+
+ ```
+ sudo netstat -nap
+ ```
+
+27. It takes around 10 minutes to finish boot up. 
+
+
+Issues
+1. We don't have any credential (username/password) for the newly created machine. 
+1. I cannot access to the frontend server even after I put my key on the server. 
