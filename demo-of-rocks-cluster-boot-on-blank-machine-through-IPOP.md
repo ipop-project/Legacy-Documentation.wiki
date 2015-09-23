@@ -22,17 +22,39 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  ```
 
 11.  Change the size of MTU of device “br1”
-sudo ifconfig br1 mtu 1280
+
+ ```bash
+ sudo ifconfig br1 mtu 1280
+ ```
 12. Turn on the bridge device
-sudo ifconfig br1 up
+ 
+ ```bash
+ sudo ifconfig br1 up
+ ```
+
 13. Download “ipop 15.01.01 ” latest release 
-wget https://github.com/ipop-project/downloads/releases/download/v15.01.01/ipop-15.01.01_ubuntu14.tar.gz
+ 
+ ```bash
+ wget https://github.com/ipop-project/downloads/releases/download/v15.01.01/ipop-15.01.01_ubuntu14.tar.gz
+ ```
+
 14. Extract the compressed file
-tar xzvf ipop-15.01.01_ubuntu14.tar.gz
-15. move to the directory
-cd ipop-15.01.01_ubuntu14/ 
-16 Download the latest development ipop-tincan or compile it by yourself. 
-wget -O ipop-tincan http://www.acis.ufl.edu/~xetron/koheiichikawa/ipop-tincan
+
+ ```bash
+ tar xzvf ipop-15.01.01_ubuntu14.tar.gz
+ ```
+
+15. chjange to the directory
+
+ ```bash
+ cd ipop-15.01.01_ubuntu14/
+ ```
+ 
+16 Download the latest development ipop-tincan or compile it by yourself. You don't need this step after 15.10 release. 
+
+ ```bash
+ wget -O ipop-tincan http://www.acis.ufl.edu/~xetron/koheiichikawa/ipop-tincan
+ ```
 
 16. Download the “run.sh” script to run ipop-tincan and controller as daemon
 wget https://github.com/ipop-project/ipop-scripts/raw/master/run.sh
