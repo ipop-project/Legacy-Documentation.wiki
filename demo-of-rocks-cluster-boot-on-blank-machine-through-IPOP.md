@@ -21,54 +21,62 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  sudo brctl addbr br1
  ```
 
-11.  Change the size of MTU of device “br1”
+1.  Change the size of MTU of device “br1”
 
  ```bash
  sudo ifconfig br1 mtu 1280
  ```
-12. Turn on the bridge device
+1. Turn on the bridge device
  
  ```bash
  sudo ifconfig br1 up
  ```
 
-13. Download “ipop 15.01.01 ” latest release 
+1. Download “ipop 15.01.01 ” latest release 
  
  ```bash
  wget https://github.com/ipop-project/downloads/releases/download/v15.01.01/ipop-15.01.01_ubuntu14.tar.gz
  ```
 
-14. Extract the compressed file
+1. Extract the compressed file
 
  ```bash
  tar xzvf ipop-15.01.01_ubuntu14.tar.gz
  ```
 
-15. chjange to the directory
+1. chjange to the directory
 
  ```bash
  cd ipop-15.01.01_ubuntu14/
  ```
  
-16. Download the latest development ipop-tincan or compile it by yourself. You don't need this step after 15.10 release. 
+1. Download the latest development ipop-tincan or compile it by yourself. You don't need this step after 15.10 release. 
 
  ```bash
  wget -O ipop-tincan http://www.acis.ufl.edu/~xetron/koheiichikawa/ipop-tincan
  ```
 
-16. Download the “run.sh” script to run ipop-tincan and controller as daemon
+1. Download the “run.sh” script to run ipop-tincan and controller as daemon
 
  ```bash
  wget https://github.com/ipop-project/ipop-scripts/raw/master/run.sh
  ```
 
-17. change the line in run.sh “./svpn_controller” to “./gvpn_controller” and change the user name “ubuntu” to your username
-18. change the metadata of run.sh to make it executable.
-chmod +x run.sh
-19. Create config file
-vi config.json
-20. contents of the config file. Don’t forget to change the “ip4” address. 
-{
+1. change the line in run.sh “./svpn_controller” to “./gvpn_controller” and change the user name “ubuntu” to your username
+1. Make run.sh executable.
+ 
+ ```bash
+ chmod +x run.sh
+ ```
+
+1. Create config file
+ ``
+ vi config.json
+ ``
+
+1. contents of the config file. Note that you need to set the “ip4” address that in the subnet of IPOP overlay address range and not conflict with other IPOP nodes.
+ ```
+ {
         "ip4_mask": 16, 
         "ip4": "10.3.2.5", 
         "xmpp_host": "xmpp.ipop-project.org", 
@@ -87,7 +95,9 @@ vi config.json
         "switchmode": 1,
         "network_ignore_list": ["br1"],
         "xmpp_username_short": "kpragma_test_01"
-}
+ }
+ ```
+
 21. run the script
 sudo ./run.sh
 22. Attach the “ipop” tap device to bridge “br1”
