@@ -23,7 +23,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 
 1.  Change the size of MTU of device “br1”
 
- ```bash
+ ```
  sudo ifconfig br1 mtu 1280
  ```
 1. Turn on the bridge device
