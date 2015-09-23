@@ -119,7 +119,8 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  ```
 
 23. create xml file for VM
-```xml
+
+ ```xml
  <domain type='kvm'>
       <name>compute-uf-1</name>
       <memory unit='KiB'>2097152</memory>
