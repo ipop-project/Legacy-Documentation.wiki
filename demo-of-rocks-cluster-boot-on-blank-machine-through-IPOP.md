@@ -112,7 +112,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  sudo brctl addif br1 ipop
  ```
 
-22. create a blank image file. Note that the created file does not take up actual 50GB space. 
+22. create a blank image file. Note that the created file does not take up actual 50GB space. So, you don't need to worry even your blank machine does have only 20GB available(Most provisioned machine have only limited disk space)
 
  ```
  qemu-img create -f raw compute-uf.img 50G
