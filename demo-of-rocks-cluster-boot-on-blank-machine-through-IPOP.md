@@ -9,10 +9,10 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 6. Click “list View” tap
 7. using the ssh to connect to the machine
 1. Install necessary packages
-```bash
-sudo apt-get update
-sudo apt-get install qemu-kvm libvirt-bin
-```
+ ```bash
+ sudo apt-get update
+ sudo apt-get install qemu-kvm libvirt-bin
+ ```
 1. 1. 
 10. Create a bridge name “br1”1. 
 sudo brctl addbr br1
