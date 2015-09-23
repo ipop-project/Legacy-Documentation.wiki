@@ -70,7 +70,8 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  ```
 
 1. Create config file
- ``
+
+ ``bash
  vi config.json
  ``
 
@@ -106,7 +107,9 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  ```
 
 22. Attach the “ipop” tap device to bridge “br1”
-sudo brctl addif br1 ipop
+ ```command
+ sudo brctl addif br1 ipop
+ ```
 22. create a blank image file
 qemu-img create -f raw compute-uf.img 50G
 23. create xml file for VM
