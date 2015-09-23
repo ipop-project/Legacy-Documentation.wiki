@@ -75,7 +75,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  ``
 
 1. contents of the config file. Note that you need to set the “ip4” address that in the subnet of IPOP overlay address range and not conflict with other IPOP nodes.
- ```
+ ```json
  {
         "ip4_mask": 16, 
         "ip4": "10.3.2.5", 
