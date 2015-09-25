@@ -186,7 +186,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 
 25. If everything is correct, network interface vnet# is created. If you can see the RX/TX packets increasing in this network interface, the guest is retrieving image from the frontend server. If the packets are only a few, then PXC/BOOTP/DHCP is wrong. 
 
-26. If your blank machine has a public address, you can access just created guest machine through VNC. Run any VPN client machine and enter the public address with port number 5900-. You can see the opened port number with below command. 
+26. If your CloudLab machine has a public address, you can access just created guest machine through VNC. Run any VNC client machine and enter the public address with port number 5900-. You can see the opened port number with below command. 
 
  ```
  sudo netstat -nap
