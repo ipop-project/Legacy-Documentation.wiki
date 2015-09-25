@@ -7,7 +7,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 1. Change cluster to “Apt UTAH”, where the profile is available to deploy. 
 1. Click “Finish”
 1. Click “list View” tap
-1. using the ssh to connect to the machine
+1. Use ssh to connect to the machine
 1. Install necessary packages
 
  ```
@@ -44,13 +44,13 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  tar xzvf ipop-15.01.01_ubuntu14.tar.gz
  ```
 
-1. chjange to the directory
+1. change to the directory
 
  ```
  cd ipop-15.01.01_ubuntu14/
  ```
  
-1. Download the latest development ipop-tincan or compile it by yourself. You don't need this step after 15.10 release. 
+1. Download the latest development ipop-tincan (or compile it by yourself; you don't need this step after 15.10 release)
 
  ```
  wget -O ipop-tincan http://www.acis.ufl.edu/~xetron/koheiichikawa/ipop-tincan
@@ -63,10 +63,11 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  ```
 
 1. change the line in run.sh “./svpn_controller” to “./gvpn_controller” and change the user name “ubuntu” to your username
-1. Make run.sh executable.
+1. Make run.sh and ipop-tincan executable.
  
  ```
  chmod +x run.sh
+ chmod +x ipop-tincan
  ```
 
 1. Create config file
@@ -75,7 +76,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  vi config.json
  ```
 
-1. contents of the config file. Note that you need to set the “ip4” address that in the subnet of IPOP overlay address range and not conflict with other IPOP nodes.
+1. Set contents of the config file. Note that you need to set the “ip4” address that in the subnet of IPOP overlay address range and not conflict with other IPOP nodes.
 
  ```json
  {
@@ -118,7 +119,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  qemu-img create -f raw compute-uf.img 50G
  ```
 
-23. create xml file (compute-ufl.xml) for KVM guest. Change \<name>, \<source file>, \<mac address>, \<graphic type> stanza for your environment
+23. create xml file (compute-ufl.xml) for KVM guest. Change \<name>, \<source file>, \<mac address>, \<graphic type> stanza for your environment. Note: at the very least, you need to change \<source file> to make sure it points to your image file in your directory
 
  ```xml
  <domain type='kvm'>
@@ -180,7 +181,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
 24. start VM
 
  ```
- sudo virsh start compute-ufl.xml
+ sudo virsh start compute-uf-1
  ```
 
 25. If everything is correct, network interface vnet# is created. If you can see the RX/TX packets increasing in this network interface, the guest is retrieving image from the frontend server. If the packets are only a few, then PXC/BOOTP/DHCP is wrong. 
