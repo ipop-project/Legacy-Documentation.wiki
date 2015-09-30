@@ -4,8 +4,9 @@ These instructions are derived from these links:
 
 * https://sites.google.com/a/chromium.org/dev/developers/how-tos/install-depot-tools
 * http://dev.chromium.org/developers/how-tos/build-instructions-windows
-* https://sites.google.com/site/webrtc/reference/getting-started/prerequisite-sw
-* https://sites.google.com/site/webrtc/reference/getting-started
+* http://www.webrtc.org/native-code/development/prerequisite-sw
+* http://www.webrtc.org/native-code/development
+* http://www.html5rocks.com/en/tutorials/webrtc/basics/
 
 ## Download and install depot_tools
 
