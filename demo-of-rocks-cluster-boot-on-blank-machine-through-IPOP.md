@@ -2,7 +2,7 @@ This tutorial shows the steps for booting up rocks cluster from blank virtual/ph
  
 1. Login to Cloudlab.
 1. Click “change profile”
-1. Select one profile. I choose “OnePC-Ubuntu14”. It is baremetal ubuntu x86 architecture 14.04LTS node.
+1. Select one profile - “OnePC-Ubuntu14” (a bare metal x86 with Ubuntu 14.04LTS node)
 1. Click “Next”
 1. Change cluster to “Apt UTAH”, where the profile is available to deploy. 
 1. Click “Finish”
