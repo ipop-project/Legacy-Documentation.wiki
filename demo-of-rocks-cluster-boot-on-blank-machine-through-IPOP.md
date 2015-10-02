@@ -1,6 +1,6 @@
 This tutorial shows the steps for booting up rocks cluster from blank virtual/physical machine through IPOP. I assume you use cloudlab for blank machine. 
  
-1. Loging to Cloudlab.
+1. Login to Cloudlab.
 1. Click “change profile”
 1. Select one profile. I choose “OnePC-Ubuntu14”. It is baremetal ubuntu x86 architecture 14.04LTS node.
 1. Click “Next”
