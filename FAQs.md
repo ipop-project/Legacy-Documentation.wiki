@@ -6,7 +6,7 @@
 
 1. **Why use IPOP/SocialVPN instead of Tinc?**
 
-    IPOP's SocialVPN uses [Google's libjingle](https://developers.google.com/talk/libjingle/) to create direct P2P connections between nodes behind NATs, whereas Tinc needs publicly addressable servers to help route traffic. As a result, SocialVPN can achieve much lower latencies and higher bandwidth because traffic is not routed via any intermediary node. Furthermore, IPOP/SocialVPN does not require manual configuration if any NAT/firewall rules - it performs NAT hole-punching automatically and transparently to the user, without requiring access to NAT/firewall devices. SocialVPN only requires an intermediary node (using TURN) when behind symmetric NATs, which are not the common case.
+    IPOP's SocialVPN uses [Google's libjingle](https://developers.google.com/talk/libjingle/) to create direct P2P connections between nodes behind NATs, handling NAT traversal automatically and transparently to the user, without requiring access to NAT/firewall devices, using standard protocols (STUN and/or TURN). tinc also provides NAT traversal, with a protocol similar to the STUN protocol [as per their manual](http://www.tinc-vpn.org/documentation-1.1/How-connections-work.html), but it does not use STUN/TURN protocols. SocialVPN also automatically handles IP address translation, supporting automatic private IP address assignment in large social networks.
 
 1. **Why use IPOP/SocialVPN instead of Hamachi?**
 
