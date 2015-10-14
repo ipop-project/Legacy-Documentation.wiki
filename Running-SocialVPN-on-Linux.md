@@ -20,10 +20,10 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
 
     ```bash
     {
-        "xmpp_username": "username@host",
-        "xmpp_password": "enter-password-here",
+        "xmpp_username": "_username@host_",
+        "xmpp_password": "_enter-password-here_",
         "ip4_mask": 24,
-        "xmpp_host": "dukgo.com",
+        "xmpp_host": "_dukgo.com_",
         "stat_report": true,
         "tincan_logging": 0,
         "controller_logging": "DEBUG"
