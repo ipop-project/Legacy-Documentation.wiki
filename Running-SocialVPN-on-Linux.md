@@ -58,7 +58,7 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
 4.  Check the network devices and ip address for your device
 
     ```bash
-    /sbin/ifconfig ipop
+    ifconfig ipop
     ```
     ![ipop-device-status](https://github.com/birdyhuang/controller-framework/blob/master/ipop-device-status.png)
 
