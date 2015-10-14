@@ -60,7 +60,6 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
     ```bash
     /sbin/ifconfig ipop
     ```
-    ![ipop-device](file:///Users/peng/Desktop/ScreenShots/ipop-device.png)
     [[ifconfig.png]]
 
 **Run SocialVPN on another machine using the same credentials and they will connect
