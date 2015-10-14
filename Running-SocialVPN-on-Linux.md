@@ -16,7 +16,7 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
     tar xvzf ipop-14.07.0-x86_64_CentOS6.tar.gz
     cd ipop-14.07.0-x86_64_CentOS6
     ```
-2.  Modify module/gvpn-config.json according to the requirement. Add xmpp_username, xmpp_password and xmpp_host to the config file and ensure that the IP addresses are different for all the nodes.
+2.  Modify module/svpn-config.json according to the requirement. Add xmpp_username, xmpp_password and xmpp_host to the config file and ensure that the IP addresses are different for all the nodes.
 
     ```bash
     {
