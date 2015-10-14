@@ -1,10 +1,8 @@
 These instructions are for Ubuntu 12.04 or higher or Debian Wheezy (64-bit).
 Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) to get packages for additional platforms.
-These instructions are for Ubuntu 12.04 or higher or Debian Wheezy (64-bit).
-Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) to get packages for additional platforms.
 ## Download and configure SocialVPN
 
-1.  Download SocialVPN and extract for Ubuntu or CentOS
+1.  Download GroupVPN-controller and extract for Ubuntu or CentOS
 
     ```bash
     wget -O controller-framework-beta-v0.3.1.tar.gz https://goo.gl/e7BSpo
@@ -32,7 +30,7 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
     }
     ```
 
-## Running SocialVPN
+## Running GroupVPN
 
 1.  First, you need to start the ipop-tincan program
 
@@ -42,7 +40,7 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
     ```
     Note: use "ipop-tincan-x86" in place of "ipop-tincan-x86_64" for 32-bit Ubuntu machine.
 
-2.  Second, start the SocialVPN controller with the configuration file you created:
+2.  Second, start the GroupVPN controller with the configuration file you created:
 
     ```bash
     cd ..
@@ -67,14 +65,14 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
 **Run SocialVPN on another machine using the same credentials and they will connect
 with each other.**
 
-## Stopping SocialVPN
+## Stopping GroupVPN controller
 
--  Kill SocialVPN 
+-  Kill GroupVPN 
 
     ```bash
     pkill ipop-tincan-x86_64
-    ps aux | grep svpn_controller.py
-    kill <pid-of-svpn-controller.py>
+    ps aux | grep gvpn_controller.py
+    kill <pid-of-gvpn-controller.py>
     ```
   Note: use "ipop-tincan-x86" in place of "ipop-tincan-x86_64" for 32-bit Ubuntu machine.
 
