@@ -43,7 +43,7 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
 2.  Second, start the SocialVPN controller with the configuration file you created:
 
     ```bash
-    cd ../../..
+    cd ..
     python -m controller.framework.CFx -c controller/modules/svpn-config.json &> log.txt &
     ```
 
