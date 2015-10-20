@@ -70,7 +70,7 @@ with each other.**
 -  Kill GroupVPN 
 
     ```bash
-    pkill ipop-tincan-x86_64
+    sudo pkill ipop-tincan-x86_64
     ps aux | grep gvpn_controller.py
     kill <pid-of-gvpn-controller.py>
     ```
