@@ -70,7 +70,7 @@ with each other.**
 1.  Kill SocialVPN 
 
     ```bash
-    pkill ipop-tincan-x86_64
+    sudo pkill ipop-tincan-x86_64
     ps aux | grep svpn_controller.py
     kill <pid-of-svpn-controller.py>
     ```
