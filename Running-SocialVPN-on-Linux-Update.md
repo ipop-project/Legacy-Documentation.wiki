@@ -49,7 +49,7 @@ By default, addresses are assigned dynamically on a round-robin fashion. Alterna
 ```
 	ifconfig ipop
 ```
-![![Alt text](./1445451164843.png)
+![ifconfig ipop](https://github.com/birdyhuang/controller-framework/raw/master/ipop-device-status.png)
 
 5. Run SocialVPN on another machine using the same credentials and they will connect with each other.
 
