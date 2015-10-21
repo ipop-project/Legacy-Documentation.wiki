@@ -20,9 +20,9 @@ Visit the [downloads page ](https://github.com/ipop-project/downloads/releases) 
 
     ```bash
     {
-        "xmpp_username": "username@dukgo.com",
+        "xmpp_username": "username@gmail.com",
         "xmpp_password": "enter-password-here",
-        "xmpp_host": "dukgo.com",
+        "xmpp_host": "talk.google.com",
         "ip4": "172.31.0.100",
         "ip4_mask": 24,
         "stat_report": true,
