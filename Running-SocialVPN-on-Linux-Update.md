@@ -6,21 +6,21 @@ These instructions are for Ubuntu 12.04 or higher or Debian Wheezy (64-bit). Vis
 
 1. Download and extract the controller framework
 	``` bash
-    wget -O controller-framework-beta-v0.3.1.tar.gz https://goo.gl/e7BSpo
-    mkdir controller
+        wget -O controller-framework-beta-v0.3.1.tar.gz https://goo.gl/e7BSpo
+        mkdir controller
 	tar xvzf controller-framework-beta-v0.3.1.tar.gz -C controller
 	cd controller
 	```
 2. Modify module/svpn-config.json according to the requirement. Add xmpp_username, xmpp_password and xmpp_host to the config file and ensure that the IP addresses are different for all the nodes.
 	``` bash
 	{
-    "xmpp_username": "username@host",
-    "xmpp_password": "enter-password-here",
-    "ip4_mask": 24,
-    "xmpp_host": "dukgo.com",
-    "stat_report": true,
-    "tincan_logging": 0, <mark>
-    "controller_logging": "DEBUG" <mark>
+        "xmpp_username": "username@host",
+        "xmpp_password": "enter-password-here",
+        "ip4_mask": 24,
+        "xmpp_host": "dukgo.com",
+        "stat_report": true,
+        "tincan_logging": 0, <mark>
+        "controller_logging": "DEBUG" <mark>
 	}
 	```
 
