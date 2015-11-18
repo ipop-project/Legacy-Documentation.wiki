@@ -1,110 +1,256 @@
-In this page, we explain parameters in a configuration file in details. Default value is specified in ipoplib.py file. 
+### Configuration
 
-### Mandatory fields
+In the page, we explain the flags of the configuration file in details. The default values are specified the fxlib.py file of the controller.
 
-These fields are critical so must be defined in config file. 
+### Required Flags
+These flags are required and must be defined in the configuration file.
 
-*     **ip4**: IP address of IPOP node
-*     **xmpp_username**: XMPP credential user ID
-*     **xmpp_host**: XMPP server domain or IP address
-*     **xmpp_password**: XMPP credential password 
+Flag                  | Description
+----------------------|------------
+ip4                   | Virtual IPv4 address of the IPOP local
+xmpp_username         | XMPP credential user ID
+xmpp_password         | XMPP credential password
+xmpp_host             | XMPP server domain or IP address
 
+### Optional Flags
 
-### Optional fields
+**SocialVPN and GroupVPN flags**
 
-If these fields are omitted, default value at ipoplib.py file is used. 
-
-*     **stun**: List up STUN servers to use. If omitted google public STUN server is used.  
-*     **turn**: List TURN servers with server transport address username and password as dictonary keys
-*     **ip6_prefix**: Prefix of IPv6 address. 
-*     **ip4_mask**: IPv4 netmask in integer(i.e., 24 for 255.255.255.0)
-*     **ip6_mask**: IPv6 netmask in integer
-*     **router_mode**: IPOP router mode. If it sets True, the IPOP runs in router mode. It only works with OpenWRT.
-*     **router_ip**: The IP identifier of IPOP router itself. This field only valid in router_ip mode.  
-*     **router_ip4_mask**: IPv4 network mask
-*     **router_ip6_mask**: IPv6 network mask
-*     **subnet_mask**: network mask for the router
-*     **tincan_logging**: Logging verbosity of TinCan executable. 0 for Error, 1 for Info, 2 for Debug
-*     **controller_logging**: Logging verbosity of TinCan controller. ("ERROR", "INFO", "DEBUG" and "PKTDUMP")
-*     **sec**: If set True, DTLS security is enabled.
-*     **svpn_port**: Port number of TinCan UDP local server
-*     **contr_port**: Port number of controller UDP local server
-*     **local_uid**: Local UID. If not specified, it is randomly generated. 
-*     **uid_size**: UID length
-*     **wait_time**: TinCan socket blocking period. Controller sends get_state message in this period.
-*     **buf_size**: Controller socket buffer size.  
-*     **on-demand_connection** : IPOP only creates TinCan connection when there is actual packet needs to be transfered. 
-*     **on-demand_inactive_timeout** : If the TinCan connection is inactive this given time, the connection is discarded. 
-*     **icc** : It stands for Inter-Controller Connection. Controller open UDP socket server for the communication among IPOP controller. (True/False)
-*     **icc_port** : Inter-Controller Connection UDP socket port number (default 30,000)
-*     **switchmode** : This sets switchmode (1 for enable and 0 for disable)
-*     **trim_enabled**: 
-*     **multihop**: Multihop mode (True/False)
-*     **multihop_cl**: Multihop connection count limit
-*     **multihop_ihc**: Multihop initial hop count
-*     **multihop_hl**: Multihop maximum hop count limit
-*     **multihop_tl**: Multihop time limit (second)
-*     **multihop_sr**: Multihop source route
+Flag                  | Description
+----------------------|------------
+stun                  | List of usable STUN servers (defaults to the Google public STUN server)
+turn                  | List of usable TURN servers with transport address, username, and password (i.e. `{"server": "host", "user": "username", "pass": "password"}`)
+vpn_type              | Type of VPN (`"SocialVPN"` or `"GroupVPN"`)
+ip6_prefix            | Prefix of IPv6 address
+ip4_mask              | IPv4 address netmask (i.e. `16` for 172.31.0.0/16)
+ip6_mask              | IPv6 address netmask
+svpn_port             | Port number of the Tincan UDP local server
+contr_port            | Port number of the controller UDP local server
+tincan_logging        | Level of logging verbosity (`0` = error, `1` = info, or `2` = debug)
+controller_logging    | Level of logging verbosity (`"ERROR"`, `"INFO"`, `"DEBUG"` or `"PKTDUMP"`)
+stat_report           | Report statistics to a central server (`true` or `false`)
+switchmode            | Operate in switchmode (`0` = disabled or `1` = enabled)
+router_mode           | Operate in router mode (only works with OpenWRT) (`true` or `false)
+sec                   | DTLS security (`0` = disabled or `1` = enabled)
+multihop              | Operate with multihop (`true` or `false`)
+buf_size              | Size of the controller socket buffer
+socket_read_wait_time | Wait time (in seconds) to receive a packet from the controller socket
+trim_enabled          | Relay connections are trimmed when a STUN connection candidate is available (`true` or `false`)
+timer_interval        | Interval (in seconds) to invoke a module's timer handler
+dependencies          | List of dependent modules (i.e. TincanListener depends on TincanDispatcher)
 
 
+**GroupVPN only flags**
 
-[Example 1]
-```bash
-    {
-        "xmpp_username": "ipopuser@gmail.com",
-        "xmpp_password": "12345678",
-        "xmpp_host": "talk.google.com",
-        "ip4": "172.31.0.100",
-        "ip4_mask": 24,
-        "tincan_logging": 0,
-        "controller_logging": "DEBUG"
-    }
+Flag                  | Description
+----------------------|------------
+num_successors        | Number of successor links
+num_chords            | Number of chord links
+num_on_demand         | Number of on-demand links
+num_inbound           | Number of inbound links (unrestricted for predecessor links)
+ttl_link_initial      | Time-to-live (in seconds) for a new link to establish
+ttl_link_pulse        | Time-to-live (in seconds) for an establish link to pulse
+ttl_chord             | Time-to-live (in seconds) for an established chord link to potentially be replaced
+ttl_on_demand         | Time-to-live (in seconds) for an established on-demand link to potentially be removed, depending on the transmission rate
+threshold_on_demand   | Transmission rate (bytes sent per second) threshold for an established on-demand link to be kept alive or removed
+
+### Examples
+**Example 1**  Configuration for GroupVPN
 ```
-
-
-[Example 2]
-```bash
-    {
-        "ip4": "192.168.1.0",
-        "xmpp_username": "ipopuser@gmail.com",
-        "xmpp_host": "talk.google.com",
-        "xmpp_password": "password",
-        "router_mode": true,
-        "router_ip": "192.168.0.0",
-        "router_ip4_mask": 16,
-        "router_ip6_mask": 64,
-        "subnet_mask": 24
-    }
-```
-[Example 3] 
-```bash
 {
-    "stun": ["stun.l.google.com:19302"],
-    "turn": [
-        {"server": "129.114.33.157:19302", "user": "svpnjingle", "pass": "1234567890"}
-    ],
-    "ip4": "172.16.3.10",
-    "localhost": "127.0.0.1",
-    "ip6_prefix": "fd50:0dbc:41f2:4a3c",
-    "localhost6": "::1",
-    "svpn_port": 5800,
-    "uid_size": 40,
-    "sec": true,
-    "wait_time": 30,
-    "buf_size": 65507,
-    "xmpp_username": "0@ejabberd",
-    "xmpp_password": "0",
-    "xmpp_host": "129.114.33.157",
-    "tincan_path": "../../trunk/out/Release/ipop-tincan",
-    "on-demand_connection": false,
-    "on-demand_inactive_timeout": 100,
-    "tincan_logging": 2,
-    "switchmode": 1,
-    "controller_logging": "PKTDUMP",
-    "icc": true,
-    "icc_port": 30000,
-    "multihop": false,
-    "network_ignore_list": ["virbr0", "wlan0"]
+    "CFx": {
+        "xmpp_username": "ipopuser@dukgo.com",
+        "xmpp_password": "password",
+        "xmpp_host": "dukgo.com",
+        "tincan_logging": 0,
+        "vpn_type": "GroupVPN",
+        "ip4_mask": 16,
+        "stat_report": false
+    },
+        "Logger": {
+        "controller_logging": "ERROR"
+    },
+        "TincanSender": {
+        "switchmode": 0,
+        "dependencies": ["Logger"]
+    },
+        "BaseTopologyManager": {
+        "ip4": "172.31.0.100",
+        "sec": true,
+        "multihop": false,
+        "num_successors": 2,
+        "num_chords": 3,
+        "num_on_demand": 2,
+        "num_inbound": 8,
+        "ttl_link_initial": 60,
+        "ttl_link_pulse": 30,
+        "ttl_chord": 180,
+        "ttl_on_demand": 60,
+        "threshold_on_demand": 128,
+        "timer_interval": 1,
+        "interval_management": 15,
+        "interval_central_visualizer": 5,
+        "dependencies": ["Logger", "CentralVisualizer"]
+    },
+        "LinkManager": {
+        "dependencies": ["Logger"]
+    },
+        "TincanDispatcher": {
+        "dependencies": ["Logger"]
+    },
+        "TincanListener" : {
+        "socket_read_wait_time": 15,
+        "dependencies": ["Logger", "TincanDispatcher"]
+    },
+        "StatReport": {
+        "stat_report": false,
+        "stat_server": "metrics.ipop-project.org",
+        "stat_server_port": 5000,
+        "timer_interval": 200
+    },
+        "CentralVisualizer": {
+        "central_visualizer": false,
+        "central_visualizer_addr": "",
+        "central_visualizer_port": 51234,
+        "dependencies": ["Logger"]
+    }
 }
-
 ```
+A network of users with this configuration creates a structured peer-to-peer topology with the following properties:
+
+* about 2 successors (can temporarily be up to two times more)
+* up to 3 chords
+* up to 2 on-demand links
+* about 8 in-bound links (can temporarily be up to 
+* initializing links have a time-to-live of 60 seconds before they are trimmed
+* established links have a time-to-live of 30 seconds before they are trimmed
+* chords have a time-to-live of 180 seconds before they may be replaced
+* on-demand links have a time-to-live of 60 seconds before they undergoes a threshold test
+* on-demand links have a threshold of 128 transmitted bytes per second before they are trimmed
+
+
+**Example 2**  Configuration for GroupVPN
+```
+{
+    "CFx": {
+        "xmpp_username": "ipopuser@dukgo.com",
+        "xmpp_password": "password",
+        "xmpp_host": "dukgo.com",
+        "tincan_logging": 0,
+        "vpn_type": "GroupVPN",
+        "ip4_mask": 16,
+        "stat_report": false
+    },
+        "Logger": {
+        "controller_logging": "ERROR"
+    },
+        "TincanSender": {
+        "stun": ["stun.l.google.com:19302"],
+        "turn": [{"server": "129.114.33.157:19302", "user": "svpnjingle", "pass": "password"}],
+        "switchmode": 1,
+        "dependencies": ["Logger"]
+    },
+        "BaseTopologyManager": {
+        "ip4": "172.31.0.100",
+        "sec": true,
+        "multihop": false,
+        "num_successors": 20,
+        "num_chords": 0,
+        "num_on_demand": 0,
+        "num_inbound": 20,
+        "ttl_link_initial": 60,
+        "ttl_link_pulse": 30,
+        "ttl_chord": 180,
+        "ttl_on_demand": 60,
+        "threshold_on_demand": 128,
+        "timer_interval": 1,
+        "interval_management": 15,
+        "interval_central_visualizer": 5,
+        "dependencies": ["Logger", "CentralVisualizer"]
+    },
+        "LinkManager": {
+        "dependencies": ["Logger"]
+    },
+        "TincanDispatcher": {
+        "dependencies": ["Logger"]
+    },
+        "TincanListener" : {
+        "socket_read_wait_time": 15,
+        "dependencies": ["Logger", "TincanDispatcher"]
+    },
+        "StatReport": {
+        "stat_report": false,
+        "stat_server": "metrics.ipop-project.org",
+        "stat_server_port": 5000,
+        "timer_interval": 200
+    },
+        "CentralVisualizer": {
+        "central_visualizer": false,
+        "central_visualizer_addr": "",
+        "central_visualizer_port": 51234,
+        "dependencies": ["Logger"]
+    }
+}
+```
+A network of (up to 20) users with this configuration creates an all-to-all topology. The stun and turn flags are explicitly provided. IPOP is operating in switchmode.
+
+
+
+**Example 3** Configuration for SocialVPN
+```
+{
+    "CFx": {
+        "xmpp_username": "ipopuser@dukgo.com",
+        "xmpp_password": "password",
+        "xmpp_host": "dukgo.com",
+        "ip4_mask": 24,
+        "stat_report": true,
+        "tincan_logging": 0,
+        "vpn_type": "SocialVPN"
+    },
+    "TincanListener" : {
+        "socket_read_wait_time": 15,
+        "dependencies": ["Logger", "TincanDispatcher"]
+    },
+    "Logger": {
+        "controller_logging": "ERROR"
+    },
+    "TincanDispatcher": {
+        "dependencies": ["Logger"]
+    },
+    "TincanSender": {
+        "dependencies": ["Logger"]
+    },
+    "Monitor": {
+        "trigger_con_wait_time": 120,
+        "dependencies": ["Logger"]
+    },
+    "BaseTopologyManager": {
+        "link_trimmer_wait_time": 30,
+        "on-demand_connection": false,
+        "on-demand_inactive_timeout": 600,
+        "multihop": false,
+        "sec": true,
+        "timer_interval": 15,
+        "dependencies": ["Logger"]
+    },
+    "LinkManager": {
+        "dependencies": ["Logger"]
+    },
+    "AddressMapper": {
+        "ip4": "172.31.0.100",
+        "dependencies": ["Logger"]
+    },
+    "Watchdog": {
+        "timer_interval": 10,
+        "dependencies": ["Logger"]
+    },
+    "StatReport": {
+        "stat_report": true,
+        "stat_server": "metrics.ipop-project.org",
+        "stat_server_port": 5000,
+        "timer_interval": 200
+    }
+}
+```
+A network of users with this configuration creates a social network. Stat reporting is enabled to send statistical information to metrics.ipop-project.org.
