@@ -66,4 +66,18 @@ sudo ifconfig eth0 192.168.4.3
 sudo route add default gw 192.168.4.1
 ```
 
+You can see the flow rules. All the ICMP message forwarded to controller. If you access to any public 
+```bash
+sudo ovs-ofctl dump-flows nat-br
+```
+Now in LXC console. You can try http. DNS would be quite slow
+```bash
+wget -p www.google.com
+```
+
+Check the flow rule agian from the host. , You can see bunch of NAT rules are added.
+```bash
+sudo ovs-ofctl dump-flows nat-br
+```
+
 [1] https://github.com/openvswitch/ovs/blob/master/debian/openvswitch-switch.README.Debian
