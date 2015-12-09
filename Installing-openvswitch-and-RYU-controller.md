@@ -30,8 +30,6 @@ sudo dhclient -v nat-br
 
 You may not want above DHCP procedure everytime you boot. Then you should add below line at /etc/network/interfaces
 ```bash
-Add this lines to 
-/etc/network/interfaces
 auto nat-br
 allow-ovs nat-br
 iface nat-br inet dhcp
