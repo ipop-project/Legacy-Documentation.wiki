@@ -28,3 +28,7 @@ sudo ifconfig eth0 0.0.0.0
 sudo dhclient -v nat-br
 ```
 
+Add this lines to 
+/etc/network/interfaces
+auto nat-br
+iface nat-br inet dhcp
