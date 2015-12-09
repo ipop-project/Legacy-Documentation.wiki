@@ -42,4 +42,9 @@ ovs_bridge nat-br
 ovs_type OVSPort
 ```
 
+Configure controller to OVS
+```bash
+sudo ovs-vsctl set-controller nat-br tcp:127.0.0.1:6633
+```
+
 [1] https://github.com/openvswitch/ovs/blob/master/debian/openvswitch-switch.README.Debian
