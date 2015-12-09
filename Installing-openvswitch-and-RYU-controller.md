@@ -28,7 +28,19 @@ sudo ifconfig eth0 0.0.0.0
 sudo dhclient -v nat-br
 ```
 
+You may not want above DHCP procedure everytime you boot. Then you should add below line at /etc/network/interfaces
+```bash
 Add this lines to 
 /etc/network/interfaces
 auto nat-br
+allow-ovs nat-br
 iface nat-br inet dhcp
+ovs_type OVSBridge
+ovs_ports eth0
+
+allow-nat-br eth0
+iface eth0 inet manual
+ovs_bridge nat-br
+ovs_type OVSPort
+```
+
