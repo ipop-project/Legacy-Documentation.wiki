@@ -28,7 +28,7 @@ sudo ifconfig eth0 0.0.0.0
 sudo dhclient -v nat-br
 ```
 
-You may not want above DHCP procedure everytime you boot. Then you should add below line at /etc/network/interfaces
+You may not want above DHCP procedure everytime you boot. Then you should add below line at /etc/network/interfaces. [1]
 ```bash
 auto nat-br
 allow-ovs nat-br
@@ -42,3 +42,4 @@ ovs_bridge nat-br
 ovs_type OVSPort
 ```
 
+[1] https://github.com/openvswitch/ovs/blob/master/debian/openvswitch-switch.README.Debian
