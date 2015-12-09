@@ -47,4 +47,23 @@ Configure controller to OVS
 sudo ovs-vsctl set-controller nat-br tcp:127.0.0.1:6633
 ```
 
+I'm using LXC instead of real VM. 
+```bash
+sudo apt-get install lxc
+sudo lxc-create -t ubuntu -n c0
+```
+
+LXC use linux bridge lxcbr0. Detach from this bridge and attach to OVS.
+```bash
+sudo brctl delif lxcbr0 veth0
+sudo ovs-vsctl add-port nat-br veth0
+```
+
+Now console to this LXC instance and statically configure network interface. The IP address should be in the same subnet range of GATEWAY_IP in RYU controller code and ipop config.
+```bash
+sudo lxc-console -n c0
+sudo ifconfig eth0 192.168.4.3
+sudo route add default gw 192.168.4.1
+```
+
 [1] https://github.com/openvswitch/ovs/blob/master/debian/openvswitch-switch.README.Debian
