@@ -1,4 +1,4 @@
-Here is simple API snippet to sends message over IPOP overlay
+Here is simple API snippet to sends message over IPOP overlay. You need source uid(345...) and destination uid(65ac...). Run it in the directory of ipoplib.py. REplace below UID to yours. Of course, you should have receiving part in your remote controller. 
 
 ```bash
 python
