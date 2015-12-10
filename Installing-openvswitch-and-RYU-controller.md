@@ -23,11 +23,17 @@ Attaching network interface to switch
 sudo ovs-vsctl add-port nat-br eth0
 ```
 
+For amazon, only assigned MAC address can be used. (Probably most commercial cloud service would do). So use the mac address of eth0 for the nat-br.
+```bash
+sudo ovs-vsctl set bridge nat-br other-config:hwaddr=11:22:33:44:55:66
+```
+
 Now you lost Internet connection. Let's DHCP again
 ```bash
 sudo ifconfig eth0 0.0.0.0
 sudo dhclient -v nat-br
 ```
+
 
 You may not want above DHCP procedure everytime you boot. Then you should add below line at /etc/network/interfaces. [1]
 ```bash
