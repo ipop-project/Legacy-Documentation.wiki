@@ -56,6 +56,7 @@ sudo lxc-create -t ubuntu -n c0
 LXC use linux bridge lxcbr0. Detach from this bridge and attach to OVS.
 ```bash
 sudo brctl delif lxcbr0 veth0
+sudo ifconfig lxcbr0 down
 sudo ovs-vsctl add-port nat-br veth0
 ```
 
