@@ -8,6 +8,16 @@ sudo apt-get install python-pip python-dev
 sudo pip install ryu greenlet repoze.lru stevedore
 ```
 
+run ryu-manager for test. 
+```bash
+ryu-manager
+```
+
+IF it emits any error, maybe you need below. Or you may need to install additional python package. 
+```bash
+sudo pip install --upgrade six
+```
+
 Installing openvswitch from package
 ```bash
 sudo apt-get install openvswitch-switch
