@@ -17,6 +17,23 @@ Creating switch
 ```bash
 sudo ovs-vsctl add-br nat-br
 ```
+If you're doing it in remote cloud machine , you need to setup two network interface for stable console access. Below is amazon example. 
+Adding additional public network interface in amazon
+Add VPC and attach elastic IP to it. Then attach VPC to instance.
+```bash
+sudo ifconfig eth1 up
+sudo dhclient -v eth1 
+sudo ip rule list
+sudo ip rule add from <IP of eth1> table default
+sudo ip rule list
+sudo ip route list table default
+sudo route -n 
+sudo ip route add default via <gateway IP> dev eth1 table default
+sudo ip route list table default
+sudo ip route list table main
+```
+You should be able to ping both of public IP to the instance. 
+
 
 Attaching network interface to switch
 ```bash
@@ -87,5 +104,9 @@ Check the flow rule agian from the host. , You can see bunch of NAT rules are ad
 ```bash
 sudo ovs-ofctl dump-flows nat-br
 ```
+
+
+
+don’t forget to set hw address of ovs-switch to the same as eth0. Maybe only allowed mac address works. 
 
 [1] https://github.com/openvswitch/ovs/blob/master/debian/openvswitch-switch.README.Debian
