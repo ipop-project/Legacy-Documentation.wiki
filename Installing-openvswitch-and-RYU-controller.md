@@ -17,7 +17,7 @@ Creating switch
 ```bash
 sudo ovs-vsctl add-br nat-br
 ```
-If you're doing it in remote cloud machine , you need to setup two network interface for stable console access. Below is amazon example. 
+If you're doing it in remote cloud machine , you need to setup two network interface for stable console access. Below is amazon example. If you are not skip this part.
 Adding additional public network interface in amazon
 Add VPC and attach elastic IP to it. Then attach VPC to instance.
 ```bash
