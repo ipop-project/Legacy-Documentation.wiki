@@ -52,7 +52,7 @@ sudo ovs-vsctl add-port nat-br eth0
 
 You may take a long time to do every sudo command seeing "sudo: unable to resolve host ip-10-0-0-80" error.
 ```bash
-vi /etc/hosts
+sudo vi /etc/hosts
 ```
 Make edit the host files like below 
 ```bash
