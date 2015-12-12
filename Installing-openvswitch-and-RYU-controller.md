@@ -45,6 +45,7 @@ sudo ifconfig
 sudo ip route show
 sudo ip route add default via <default gw> dev eth1 table out
 ```
+```bash
 sudo ip rule add from <IP of eth1>/32 table out
 sudo ip rule add to <IP of eth1>/32 table out
 ```
