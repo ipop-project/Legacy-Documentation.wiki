@@ -31,16 +31,22 @@ If you're doing it in remote cloud machine , you need to setup two network inter
 Adding additional public network interface in amazon
 Add VPC and attach elastic IP to it. Then attach VPC to instance.
 ```bash
+sudo vi /etc/iproute2/rt_tables
+```
+add below line at the end of the file.
+```bash
+1 out
+```
+
+```bash
 sudo ifconfig eth1 up
 sudo dhclient -v eth1 
-sudo ip rule list
-sudo ip rule add from <IP of eth1> table default
-sudo ip rule list
-sudo ip route list table default
-sudo route -n 
-sudo ip route add default via <gateway IP> dev eth1 table default
-sudo ip route list table default
-sudo ip route list table main
+sudo ifconfig
+sudo ip route show
+sudo ip route add default via <default gw> dev eth1 table out
+```
+sudo ip rule add from <IP of eth1>/32 table out
+sudo ip rule add to <IP of eth1>/32 table out
 ```
 You should be able to ping both of public IP to the instance. 
 
@@ -130,3 +136,4 @@ sudo ovs-ofctl dump-flows nat-br
 don’t forget to set hw address of ovs-switch to the same as eth0. Maybe only allowed mac address works. 
 
 [1] https://github.com/openvswitch/ovs/blob/master/debian/openvswitch-switch.README.Debian
+[2] https://www.lisenet.com/2014/create-and-attach-a-second-elastic-network-interface-with-eip-to-ec2-vpc-instance/
