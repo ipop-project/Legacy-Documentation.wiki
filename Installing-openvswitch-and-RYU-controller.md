@@ -27,6 +27,22 @@ Creating switch
 ```bash
 sudo ovs-vsctl add-br nat-br
 ```
+
+It may be a good idea to create a script to attaching eth0 to nat-br and reassining IP address. Because there is network outrage when we attaching eth0 to nat-br.
+
+vi asdf
+
+```bash
+#!/usr/bin/env bash
+sudo ovs-vsctl add-port nat-br eth0
+sudo ovs-vsctl set bridge nat-br other-config:hwaddr=11:22:33:44:55:66
+sudo ifconfig eth0 0.0.0.0
+sudo dhclient -v nat-br
+
+```
+chmod +x asdf
+
+
 If you're doing it in remote cloud machine , you need to setup two network interface for stable console access. Below is amazon example. If you are not skip this part.
 Adding additional public network interface in amazon
 Add VPC and attach elastic IP to it. Then attach VPC to instance.
