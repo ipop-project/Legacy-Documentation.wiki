@@ -13,7 +13,6 @@ xmpp_password         | XMPP credential password
 xmpp_host             | XMPP server domain or IP address
 
 ### Optional Flags
-
 **SocialVPN and GroupVPN flags**
 
 Flag                  | Description
@@ -53,6 +52,9 @@ ttl_link_pulse        | Time-to-live (in seconds) for an establish link to pulse
 ttl_chord             | Time-to-live (in seconds) for an established chord link to potentially be replaced
 ttl_on_demand         | Time-to-live (in seconds) for an established on-demand link to potentially be removed, depending on the transmission rate
 threshold_on_demand   | Transmission rate (bytes sent per second) threshold for an established on-demand link to be kept alive or removed
+use_central_visualizer| Enable sending peer link information to the central visualizer module
+num_pings             | Number of nodes to ping for availability
+interval_ping         | Interval (in seconds) to ping other nodes for availability
 
 ### Examples
 **Example 1**  Configuration for GroupVPN
@@ -89,8 +91,11 @@ threshold_on_demand   | Transmission rate (bytes sent per second) threshold for 
         "threshold_on_demand": 128,
         "timer_interval": 1,
         "interval_management": 15,
+        "use_central_visualizer": false,
         "interval_central_visualizer": 5,
-        "dependencies": ["Logger", "CentralVisualizer"]
+        "num_pings": 5,
+        "interval_ping": 300,
+        "dependencies": ["Logger"]
     },
         "LinkManager": {
         "dependencies": ["Logger"]
@@ -105,7 +110,7 @@ threshold_on_demand   | Transmission rate (bytes sent per second) threshold for 
         "StatReport": {
         "stat_report": false,
         "stat_server": "metrics.ipop-project.org",
-        "stat_server_port": 5000,
+        "stat_server_port": 8080,
         "timer_interval": 200
     },
         "CentralVisualizer": {
@@ -165,8 +170,11 @@ A network of users with this configuration creates a structured peer-to-peer top
         "threshold_on_demand": 128,
         "timer_interval": 1,
         "interval_management": 15,
+        "use_central_visualizer": false,
         "interval_central_visualizer": 5,
-        "dependencies": ["Logger", "CentralVisualizer"]
+        "num_pings": 5,
+        "interval_ping": 300,
+        "dependencies": ["Logger"]
     },
         "LinkManager": {
         "dependencies": ["Logger"]
@@ -181,7 +189,7 @@ A network of users with this configuration creates a structured peer-to-peer top
         "StatReport": {
         "stat_report": false,
         "stat_server": "metrics.ipop-project.org",
-        "stat_server_port": 5000,
+        "stat_server_port": 8080,
         "timer_interval": 200
     },
         "CentralVisualizer": {
@@ -193,7 +201,6 @@ A network of users with this configuration creates a structured peer-to-peer top
 }
 ```
 A network of (up to 20) users with this configuration creates an all-to-all topology. The stun and turn flags are explicitly provided. IPOP is operating in switchmode.
-
 
 
 **Example 3** Configuration for SocialVPN
@@ -248,7 +255,7 @@ A network of (up to 20) users with this configuration creates an all-to-all topo
     "StatReport": {
         "stat_report": true,
         "stat_server": "metrics.ipop-project.org",
-        "stat_server_port": 5000,
+        "stat_server_port": 8080,
         "timer_interval": 200
     }
 }
