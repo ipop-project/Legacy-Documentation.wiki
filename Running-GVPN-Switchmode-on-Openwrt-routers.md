@@ -14,18 +14,66 @@ Once you have the binary and controllers we can start with configuration,to begi
 Note that you need to specify "switchmode" and includes your bridge interface name(on which your clients attached) in "network_ignore_list". 
 
 ```bash
-root@OpenWrt:/etc/controllers/src# cat config.json 
+root@OpenWrt:/etc/controllers/controller/modules# cat gvpn-config.json 
 {
-    "xmpp_username": "XXXXXX@dukgo.com",
-    "xmpp_password": "password",
-    "xmpp_host": "dukgo.com",
-    "ip4": "192.168.1.40",
-    "tincan_logging": 2,
-    "ip4_mask": 24,
-    "controller_logging": "DEBUG",
-    "switchmode":1
-    "network_ignore_list": ["br-lan", "lxcbr0"]
+    "CFx": {
+        "xmpp_username": "xxxx@dukgo.com",
+        "xmpp_password": "xxxxx",
+        "xmpp_host": "dukgo.com",
+        "tincan_logging": 1,
+        "vpn_type": "GroupVPN",
+        "ip4_mask": 24,
+        "stat_report": false
+    },
+        "Logger": {
+        "controller_logging": "DEBUG"
+    },
+        "TincanSender": {
+        "switchmode": 1,
+        "dependencies": ["Logger"]
+    },
+        "BaseTopologyManager": {
+        "ip4": "192.168.1.201",
+        "sec": true,
+        "multihop": false,
+        "num_successors": 20,
+        "num_chords": 0,
+        "num_on_demand": 20,
+        "num_inbound": 20,
+        "ttl_link_initial": 60,
+        "ttl_link_pulse": 30,
+        "ttl_chord": 180,
+        "ttl_on_demand": 60,
+        "threshold_on_demand": 128,
+        "timer_interval": 1,
+        "interval_management": 15,
+        "interval_central_visualizer": 5,
+        "dependencies": ["Logger", "CentralVisualizer"]
+    },
+        "LinkManager": {
+        "dependencies": ["Logger"]
+    },
+        "TincanDispatcher": {
+        "dependencies": ["Logger"]
+    },
+        "TincanListener" : {
+        "socket_read_wait_time": 15,
+        "dependencies": ["Logger", "TincanDispatcher"]
+    },
+        "StatReport": {
+        "stat_report": false,
+        "stat_server": "metrics.ipop-project.org",
+        "stat_server_port": 5000,
+        "timer_interval": 200
+    },
+        "CentralVisualizer": {
+        "central_visualizer": false,
+        "central_visualizer_addr": "",
+        "central_visualizer_port": 51234,
+        "dependencies": ["Logger"]
+    }
 }
+
 ```  
   
  Start tin-can and controller.  
