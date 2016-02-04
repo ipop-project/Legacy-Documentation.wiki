@@ -9,9 +9,9 @@ If you have enough storage, one way is to have extFS on uSD card or USB drive, i
 
 ## Getting things started  
 
-See building code section on wiki page to build the code for your platform, and download the latest controllers, if you have not done it yet.  
+See building code section on wiki page to build the code for your platform, and download the latest controllers, if you have not done it yet (OR) You can use our IPK packages for AR71XX and Gateworks Laguna2388-4 board.  
 Once you have the binary and controllers we can start with configuration,to begin with one has to ensure that the subnet in which router allocates addresses to the client and the IPOP subnet and address are in the same range. Also ensure that addresses allocated to clients do not conflict with others in the IPOP network.Below is a sample config file. 
-Note that you need to specify "switchmode" and includes your bridge interface name(on which your clients attached) in "network_ignore_list". 
+Note that you need to specify "switchmode" . The steps shown below assume that the the installation has been carried out with the IPK packages, in case you manually built and installed the software-be mindful of the directory structure. Basic commands to execute the setup  will stay the same.
 
 ```bash
 root@OpenWrt:/etc/controllers/controller/modules# cat gvpn-config.json 
