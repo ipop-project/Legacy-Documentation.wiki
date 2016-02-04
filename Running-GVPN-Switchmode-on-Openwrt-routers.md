@@ -26,7 +26,8 @@ root@OpenWrt:/etc/controllers/controller/modules# cat gvpn-config.json
         "xmpp_host": "dukgo.com",
         "tincan_logging": 1,
         "vpn_type": "GroupVPN",
-        "ip4_mask": 24,
+        "ip4_mask": 24,  
+        "network_ignore_list": ["br-lan"],
         "stat_report": false
     },
         "Logger": {
