@@ -76,9 +76,11 @@ root@OpenWrt:/etc/controllers/controller/modules# cat gvpn-config.json
 
 ```  
   
- Start tin-can and controller.  
+ Go back to the "controllers" directory and start tin-can and controller.  
 ```bash
- ./ipop-tincan 1> out.log 2> err.log &
+  root@OpenWrt:/etc/controllers# pwd
+  /etc/controllers
+  root@OpenWrt:/etc/controllers# ipop-tincan &> tin.log &
  ./gvpn_controller.py -c config.json &> log.txt &
 ```  
 Now you should be able to see the below interface up--  
