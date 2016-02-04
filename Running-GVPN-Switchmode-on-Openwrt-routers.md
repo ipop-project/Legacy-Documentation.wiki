@@ -81,19 +81,19 @@ root@OpenWrt:/etc/controllers/controller/modules# cat gvpn-config.json
   root@OpenWrt:/etc/controllers# pwd
   /etc/controllers
   root@OpenWrt:/etc/controllers# ipop-tincan &> tin.log &
- ./gvpn_controller.py -c config.json &> log.txt &
+  root@OpenWrt:/etc/controllers# python -m controller.Controller -c controller/modules/gvpn-config.json &> log.txt &
 ```  
-Now you should be able to see the below interface up--  
+Now you should be able to see the below interface up, in a few seconds--  
 ```bash
-ipop      Link encap:Ethernet  HWaddr 0E:2A:47:2B:D6:B5  
-          inet addr:192.168.1.40  Bcast:192.168.1.255  Mask:255.255.255.0
-          inet6 addr: fd50:dbc:41f2:4a3c:7497:a943:9524:d6f0/64 Scope:Global
-          inet6 addr: fe80::c2a:47ff:fe2b:d6b5/64 Scope:Link
+ipop      Link encap:Ethernet  HWaddr 86:0B:CB:E6:04:0F  
+          inet addr:192.168.1.201  Bcast:192.168.1.255  Mask:255.255.255.0
+          inet6 addr: fe80::840b:cbff:fee6:40f/64 Scope:Link
+          inet6 addr: fd50:dbc:41f2:4a3c:a0db:c314:a0f1:6d19/64 Scope:Global
           UP BROADCAST RUNNING MULTICAST  MTU:1280  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:5 errors:0 dropped:0 overruns:0 carrier:0
+          TX packets:7 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:500 
-          RX bytes:0 (0.0 B)  TX bytes:518 (518.0 B)
+          RX bytes:0 (0.0 B)  TX bytes:698 (698.0 B)
 ```  
 
  Attach it to the bridged interface on your router.  
