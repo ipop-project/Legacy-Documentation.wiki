@@ -36,7 +36,8 @@ buf_size              | Size of the controller socket buffer
 socket_read_wait_time | Wait time (in seconds) to receive a packet from the controller socket
 trim_enabled          | Relay connections are trimmed when a STUN connection candidate is available (`true` or `false`)
 timer_interval        | Interval (in seconds) to invoke a module's timer handler
-dependencies          | List of dependent modules (i.e. TincanListener depends on TincanDispatcher)
+dependencies          | List of dependent modules (i.e. TincanListener depends on TincanDispatcher)  
+network_ignore_list   | Ignore the interfaces specified for the purpose of tunneling.
 
 
 **GroupVPN only flags**
